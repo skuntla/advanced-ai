@@ -1,0 +1,397 @@
+{
+  "title": "Enterprise Claude Architect • Independent CCAR-P Prep",
+  "guide_version": "CCAR-P Exam Guide v1.0 (July 2026)",
+  "domains": [
+    {
+      "number": 1,
+      "title": "Solution Design & Architecture",
+      "weight": 17,
+      "lessons": [
+        {
+          "number": 1,
+          "id": "d1-l1",
+          "domain": 1,
+          "lesson": 1,
+          "title": "Discover the real business problem",
+          "status": "published",
+          "url": "lessons/01-01.html"
+        },
+        {
+          "number": 2,
+          "id": "d1-l2",
+          "domain": 1,
+          "lesson": 2,
+          "title": "Design an end-to-end AI system",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 3,
+          "id": "d1-l3",
+          "domain": 1,
+          "lesson": 3,
+          "title": "Choose workflows, RAG, or autonomous agents",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 4,
+          "id": "d1-l4",
+          "domain": 1,
+          "lesson": 4,
+          "title": "Orchestrate multiple collaborating agents",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 5,
+          "id": "d1-l5",
+          "domain": 1,
+          "lesson": 5,
+          "title": "Decompose complex tasks safely",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 6,
+          "id": "d1-l6",
+          "domain": 1,
+          "lesson": 6,
+          "title": "Tie architecture decisions to business outcomes",
+          "status": "planned",
+          "url": null
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Claude Models, Prompting & Context",
+      "weight": 13,
+      "lessons": [
+        {
+          "number": 7,
+          "id": "d2-l1",
+          "domain": 2,
+          "lesson": 1,
+          "title": "Choose Claude models by task and constraints",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 8,
+          "id": "d2-l2",
+          "domain": 2,
+          "lesson": 2,
+          "title": "Design prompts, templates, and behavioral boundaries",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 9,
+          "id": "d2-l3",
+          "domain": 2,
+          "lesson": 3,
+          "title": "Use examples and deliberate reasoning techniques",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 10,
+          "id": "d2-l4",
+          "domain": 2,
+          "lesson": 4,
+          "title": "Manage context windows and token budgets",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 11,
+          "id": "d2-l5",
+          "domain": 2,
+          "lesson": 5,
+          "title": "Reuse static context, prompts, caches, and skills",
+          "status": "planned",
+          "url": null
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Enterprise Integration",
+      "weight": 19,
+      "lessons": [
+        {
+          "number": 12,
+          "id": "d3-l1",
+          "domain": 3,
+          "lesson": 1,
+          "title": "Avoid tool capability bloat",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 13,
+          "id": "d3-l2",
+          "domain": 3,
+          "lesson": 2,
+          "title": "Model identity, authentication, and authorization",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 14,
+          "id": "d3-l3",
+          "domain": 3,
+          "lesson": 3,
+          "title": "Defend accuracy and latency trade-offs",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 15,
+          "id": "d3-l4",
+          "domain": 3,
+          "lesson": 4,
+          "title": "Instrument and monitor integrations at scale",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 16,
+          "id": "d3-l5",
+          "domain": 3,
+          "lesson": 5,
+          "title": "Design document chunking and indexes",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 17,
+          "id": "d3-l6",
+          "domain": 3,
+          "lesson": 6,
+          "title": "Choose retrieval for data shape and query patterns",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 18,
+          "id": "d3-l7",
+          "domain": 3,
+          "lesson": 7,
+          "title": "Compare APIs, MCP, CLI, and agent-to-agent links",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 19,
+          "id": "d3-l8",
+          "domain": 3,
+          "lesson": 8,
+          "title": "Use progressive tool discovery and context selection",
+          "status": "planned",
+          "url": null
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Evaluation, Testing & Optimization",
+      "weight": 16,
+      "lessons": [
+        {
+          "number": 20,
+          "id": "d4-l1",
+          "domain": 4,
+          "lesson": 1,
+          "title": "Define a meaningful AI evaluation scorecard",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 21,
+          "id": "d4-l2",
+          "domain": 4,
+          "lesson": 2,
+          "title": "Build representative evaluation datasets and test methods",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 22,
+          "id": "d4-l3",
+          "domain": 4,
+          "lesson": 3,
+          "title": "Design valid A/B tests",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 23,
+          "id": "d4-l4",
+          "domain": 4,
+          "lesson": 4,
+          "title": "Diagnose grounding, prompt, and model failures",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 24,
+          "id": "d4-l5",
+          "domain": 4,
+          "lesson": 5,
+          "title": "Optimize tokens, latency, and economics",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 25,
+          "id": "d4-l6",
+          "domain": 4,
+          "lesson": 6,
+          "title": "Operate logs, traces, and production monitoring",
+          "status": "planned",
+          "url": null
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Governance, Safety & Risk",
+      "weight": 14,
+      "lessons": [
+        {
+          "number": 26,
+          "id": "d5-l1",
+          "domain": 5,
+          "lesson": 1,
+          "title": "Design enforceable safety guardrails",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 27,
+          "id": "d5-l2",
+          "domain": 5,
+          "lesson": 2,
+          "title": "Threat-model model limitations and failures",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 28,
+          "id": "d5-l3",
+          "domain": 5,
+          "lesson": 3,
+          "title": "Choose human oversight and approval gates",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 29,
+          "id": "d5-l4",
+          "domain": 5,
+          "lesson": 4,
+          "title": "Map industry and jurisdictional compliance",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 30,
+          "id": "d5-l5",
+          "domain": 5,
+          "lesson": 5,
+          "title": "Assess bias, fairness, and transparency",
+          "status": "planned",
+          "url": null
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Stakeholder Communication & Lifecycle",
+      "weight": 14,
+      "lessons": [
+        {
+          "number": 31,
+          "id": "d6-l1",
+          "domain": 6,
+          "lesson": 1,
+          "title": "Run structured AI discovery interviews",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 32,
+          "id": "d6-l2",
+          "domain": 6,
+          "lesson": 2,
+          "title": "Explain architectural trade-offs to stakeholders",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 33,
+          "id": "d6-l3",
+          "domain": 6,
+          "lesson": 3,
+          "title": "Manage feedback, SLA, and expectation alignment",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 34,
+          "id": "d6-l4",
+          "domain": 6,
+          "lesson": 4,
+          "title": "Document decisions and implementation guidance",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 35,
+          "id": "d6-l5",
+          "domain": 6,
+          "lesson": 5,
+          "title": "Lead discovery through operating iteration",
+          "status": "planned",
+          "url": null
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Developer Productivity & Operations",
+      "weight": 7,
+      "lessons": [
+        {
+          "number": 36,
+          "id": "d7-l1",
+          "domain": 7,
+          "lesson": 1,
+          "title": "Configure collaborative Claude engineering environments",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 37,
+          "id": "d7-l2",
+          "domain": 7,
+          "lesson": 2,
+          "title": "Improve development workflows with Claude Code",
+          "status": "planned",
+          "url": null
+        },
+        {
+          "number": 38,
+          "id": "d7-l3",
+          "domain": 7,
+          "lesson": 3,
+          "title": "Troubleshoot and support deployed AI applications",
+          "status": "planned",
+          "url": null
+        }
+      ]
+    }
+  ]
+}
