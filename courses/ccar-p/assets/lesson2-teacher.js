@@ -5,7 +5,7 @@
 (()=>{'use strict';
 const id=document.body.dataset.l2Chapter;
 const content=window.L2_TEACH_CONTENT?.[id];
-const root=document.getElementById('l1-guided');
+const root=document.getElementById('l2-guided');
 if(!content||!root)return;
 const get=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
 const key='ccarp-lesson2-teach-v1:'+id;
@@ -36,6 +36,8 @@ function render(){
  if(count)count.textContent='Step '+(position+1)+' of '+content.steps.length;
  if(meter)meter.style.width=Math.round((position+1)/content.steps.length*100)+'%';
  all('[data-l2-diagram-node]').forEach((node,i)=>{
+  const textNode=node.querySelector('[data-l2-node-label]');
+  if(textNode)textNode.textContent=content.steps[i].tag;
   const active=i===position;
   node.classList.toggle('active',active);
   node.classList.toggle('passed',i<position);
