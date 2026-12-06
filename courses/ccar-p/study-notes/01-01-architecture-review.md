@@ -22,3 +22,20 @@ This page captures **curated, original study takeaways** from interactive CCAR-P
 **Source context:** Uploaded CCAR-P Exam Guide v1.0, Domain 1 (Solution Design & Architecture), objective “Translate business problems into Claude-based AI solutions.” Anthropic reference: https://www.anthropic.com/research/building-effective-agents
 
 **Editorial status:** Reviewed study takeaway; not an official exam answer key. Remaining original practice questions and candidate follow-ups will be appended as they are discussed.
+
+## Q2 — An executive requests a Claude agent because support is slow
+
+**Scenario:** A customer-support executive asks for an AI agent to address slow ticket resolution, without identifying the source of delays.
+
+**Best first action:** Perform structured discovery: map the support workflow, inspect ticket volumes, elapsed handling and waiting time, escalation reasons, repeat contacts, approval dependencies, and baseline service-level results. Define measurable business outcomes before selecting models, agents, or infrastructure.
+
+**Why not alternatives?**
+- **Selecting the most capable Claude model:** Model selection is premature without understanding which capabilities, if any, are needed.
+- **Building multi-agent orchestration:** There is no evidence yet of a dynamic, multistep reasoning requirement that would justify agent coordination.
+- **Buying a vector database:** Retrieval technology will not fix approval delays, staffing constraints, or broken processes if those are the underlying bottlenecks.
+
+**Changed-assumption challenge:** Imagine 70% of support time is spent waiting for managerial approval, while agents already locate relevant policies quickly. A policy chatbot is unlikely to address the dominant delay. First investigate approval routing, authority, staffing, and the possibility of policy-compliant deterministic workflow automation. Decisions that require human approval must remain under approved human authority.
+
+**Architecture rule:** *Diagnose and measure the underlying business bottleneck before prescribing Claude or infrastructure.*
+
+**Exam alignment:** CCAR-P v1.0, Domain 1, Objective 1 — translating business problems into Claude-based AI solutions; this is an original study example, not a live exam question.
