@@ -37,6 +37,7 @@ jobs:
           node --check courses/ccar-p/assets/lesson1-course.js
           node --check courses/ccar-p/assets/lesson1-teach-content.js
           node --check courses/ccar-p/assets/lesson1-teacher.js
+          node --check courses/ccar-p/assets/lesson1-topic1-simple.js
           node --check courses/ccar-p/assets/lesson2-course.js
           node --check courses/ccar-p/assets/lesson2-mastery.js
           node --check courses/ccar-p/assets/lesson2-teach-content.js
