@@ -39,6 +39,8 @@ jobs:
           node --check courses/ccar-p/assets/lesson1-teacher.js
           node --check courses/ccar-p/assets/lesson2-course.js
           node --check courses/ccar-p/assets/lesson2-mastery.js
+          node --check courses/ccar-p/assets/lesson2-teach-content.js
+          node --check courses/ccar-p/assets/lesson2-teacher.js
   deploy:
     needs: validate
     runs-on: ubuntu-latest
