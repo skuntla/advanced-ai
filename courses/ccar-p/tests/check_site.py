@@ -59,7 +59,7 @@ assert 'id="l1-pilot"' in (root/'lessons/01/06-pilot-and-failures.html').read_te
 assert (root/'lessons/01/07-foundation-quiz.html').read_text().count('class="question"')==6
 assert (root/'lessons/01/08-advanced-quiz.html').read_text().count('class="m1-q"')==8
 memo=(root/'lessons/01/09-architecture-review.html').read_text()
-assert memo.count('data-m1-field=')==6 and 'id="m1-export"' in memo
+assert memo.count('data-m1-field=')==6 and 'id="m1-export"' in memo and 'id="m1-memo"' in memo
 for asset in ('lesson1-mastery.js','lesson1-mastery.css','lesson1-course.js','lesson1-course.css'):
     assert (root/'assets'/asset).is_file(), f'Missing Lesson 1 asset {asset}'
 
