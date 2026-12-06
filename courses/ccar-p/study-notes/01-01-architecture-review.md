@@ -60,3 +60,22 @@ An AI investigation of a fictional $25 million flagged trade recommends approval
 **Design invariant:** *Intelligence is not authority*. Sensitive operations require enforceable authorization outside the model; unknown or conflicting policy status should fail safely.
 
 **Exam alignment:** Domain 1, Objective 1 (problem-to-solution mapping); related deeper treatment in Domain 3 (authentication/authorization) and Domain 5 (human-in-the-loop validation). This is original study material, not a live certification question.
+
+## Q4 — Does 95% answer accuracy establish business success?
+
+**Scenario:** A policy assistant achieves 95% correct answers, but employees spend almost as much time verifying answers as they previously spent finding answers.
+
+**Best conclusion:** The business-value hypothesis **has not yet been established**. Measure the entire employee workflow, including AI response latency, verification and rework effort, total cost, serious-error rate, escalation, auditability, and operational impact. A single high accuracy number does not prove net productivity or value.
+
+**Why the other options fail:**
+- **Declare success from 95% accuracy:** A useful technical measure, not a standalone business outcome.
+- **Make accuracy the sole KPI:** Ignores time, cost, errors, risk, and user impact.
+- **Introduce more specialized agents:** Adds coordination and maintenance complexity without diagnosing why employees still spend time verifying output.
+
+**Nuance:** The project could still provide material value through fewer consequential errors, stronger records, or auditability. Neither success nor failure can be concluded without quantifying these effects.
+
+**Deeper exercise (fictional):** 10,000 monthly cases; previous handling 8 minutes per case; with AI handling takes 5 minutes plus 2 minutes of verification; serious errors drop from 30 to 5 monthly; loaded staff cost is $60 per hour and AI operating cost is $12,000 per month. Calculate net labor capacity, compare the gross value of time saved to operational costs, and identify what additional evidence is needed to value avoided errors and decide whether to scale.
+
+**Architecture principle:** *Optimize measurable business outcomes, not model metrics in isolation.*
+
+**Blueprint alignment:** Domain 1 (business-value-aligned design), with deeper coverage in Domain 4 (evaluation, testing, optimization). Original study material, not official exam content.
