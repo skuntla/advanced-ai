@@ -1,0 +1,69 @@
+/* Lesson 2 modular learning journey — responsive, progressive, accessible. */
+.l2-shell{max-width:1060px;margin:0 auto;padding:24px 22px 80px}
+.l2-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 23px}
+.l2-top a{text-decoration:none;font-size:13px;font-weight:750}
+.l2-hero{background:linear-gradient(125deg,#092d35,#145c55);border-radius:20px;color:#f0fff8;padding:33px 35px;margin-bottom:19px}
+.l2-hero h1{font-size:clamp(25px,3.4vw,38px);margin:10px 0;line-height:1.16;letter-spacing:-.04em}
+.l2-hero p{color:#cfece2;font-size:14px;line-height:1.7;max-width:700px}
+.l2-kicker{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:850;color:#a3ebd1}
+.l2-progress-card{background:#fff;border:1px solid #d3e5db;border-radius:14px;padding:18px 20px;margin:18px 0}
+.l2-progress-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.l2-progress-head strong{font-size:15px}
+.l2-progress-head span{font-size:12px;color:#53726a}
+.l2-progress-track{height:10px;background:#e0e9e5;border-radius:99px;overflow:hidden;margin:11px 0}
+.l2-progress-track i{display:block;background:#108976;height:100%;width:0;transition:width .22s}
+.l2-chapter-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 23px}
+.l2-chapter-nav a{text-decoration:none;border:1px solid #c5d9d1;background:#fff;color:#256458;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700}
+.l2-chapter-nav a[aria-current=page]{border-color:#158a75;background:#e4f5ec;color:#055a4d}
+.l2-chapter-nav a .l2-done{display:none;color:#06805e;font-weight:900}
+.l2-chapter-nav a.done .l2-done{display:inline}
+.l2-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.l2-tile{background:#fff;border:1px solid #d9e8e1;border-radius:13px;padding:19px;display:block;text-decoration:none;color:#183f37;transition:transform .15s,border-color .15s}
+.l2-tile:hover{transform:translateY(-2px);border-color:#0a997b}
+.l2-tile.done{border-color:#70bea2;background:#f2faf6}
+.l2-tile .l2-n{font-size:12px;color:#0c826e;font-weight:850;letter-spacing:.08em}
+.l2-tile h3{font-size:16px;line-height:1.25;margin:9px 0}
+.l2-tile p{font-size:13px;line-height:1.55;color:#5f746e}
+.l2-tile .l2-state{font-size:12px;font-weight:760;color:#0b7865}
+.l2-content{background:#fff;border:1px solid #dce8e1;border-radius:15px;padding:24px 27px;margin:17px 0}
+.l2-content h2{font-size:22px;line-height:1.25;margin:0 0 14px}
+.l2-content h3{font-size:16px;margin:18px 0 9px}
+.l2-content p,.l2-content li{font-size:14px;line-height:1.75;color:#334a44}
+.l2-content li{margin:5px 0}
+.l2-content ul{padding-left:21px}
+.l2-callout{background:#eff9f4;border:1px solid #c8e8d9;padding:14px 17px;border-radius:11px;margin:16px 0;font-size:13px}
+.l2-callout.warning{background:#fff8eb;border-color:#e8d2a7}
+.l2-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}
+.l2-flow b{background:#ecf8f2;border:1px solid #c6e2d3;border-radius:9px;padding:10px 12px;font-size:12px}
+.l2-flow em{color:#0b846c;font-style:normal;font-size:16px}
+.l2-data{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.l2-data td,.l2-data th{border:1px solid #d7e7df;padding:10px;text-align:left;vertical-align:top}
+.l2-data th{background:#eff8f3}
+.l2-data tr:nth-child(even){background:#fbfdfb}
+.l2-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.l2-panel{border:1px solid #d7e7e1;padding:16px;border-radius:12px;background:#fbfefc}
+.l2-panel h3{margin:0 0 8px}
+.l2-panel p{margin:6px 0}
+.l2-select{font:inherit;font-size:13px;background:#fff;color:#153b33;border:1px solid #bdd8ce;border-radius:9px;padding:10px;max-width:100%;width:100%;margin:8px 0 12px}
+.l2-btn{background:#0c7f6c;color:#fff;border:1px solid #0c7f6c;padding:11px 15px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px;font-weight:750;display:inline-block;text-decoration:none}
+.l2-btn:hover{background:#075e52;color:#fff}
+.l2-btn.secondary{background:#fff;color:#0a7461;border-color:#b8d7ca}
+.l2-btn.secondary:hover{background:#edf8f2;color:#075e52}
+.l2-btn:disabled{opacity:.55;cursor:not-allowed}
+.l2-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.l2-feedback{border:1px solid #bcdccd;background:#eaf7ef;padding:14px;border-radius:10px;line-height:1.6;font-size:13px;min-height:52px}
+.l2-feedback:empty{display:none}
+.l2-code{padding:16px;background:#0d3038;color:#d6f6ea;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.65;overflow-x:auto}
+.l2-checklist{display:grid;gap:7px;margin:14px 0}
+.l2-checklist label{font-size:13px;display:flex;gap:8px;align-items:flex-start;line-height:1.6}
+.l2-checklist input{margin-top:4px;accent-color:#0c8970}
+.l2-lab-tip{font-size:12px;color:#697970}
+.l2-end{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #dbe9e1;padding-top:16px;margin-top:22px}
+.l2-end small{font-size:12px;color:#61766e}
+.l2-status{color:#07735c;font-size:12px;font-weight:800}
+.l2-learned{background:#e6f7ed;border-color:#71c4a0}
+.l2-external{font-size:12px;color:#57766a}
+.l2-source-note{background:#f8faf8;border-radius:10px;padding:13px 15px;border:1px solid #e0e9e4;font-size:12px;margin-top:18px}
+.l2-anchor{scroll-margin-top:25px}
+@media(max-width:800px){.l2-shell{padding:14px 13px 60px}.l2-hero{padding:25px 20px}.l2-tiles,.l2-split{grid-template-columns:1fr}.l2-content{padding:19px 17px}.l2-top{margin:8px 0 14px}.l2-chapter-nav{gap:5px}.l2-chapter-nav a{padding:7px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.l2-tile,.l2-progress-track i{transition:none}}
