@@ -171,6 +171,7 @@ if(interviewRoot){
  timerBtn?.addEventListener('click',()=>{
   if(clock!==null){stopClock();return}
   if(remaining<=0)remaining=90;
+  state.interviewStarted=true;persist();
   clock=setInterval(()=>{
    remaining--;
    paintClock();
