@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Eight deeper architect scenarios — independent CCAR-P learning in a short, interactive chapter."><title>Lesson 1 · Chapter 8 — Advanced assessment | Claude Architect Academy</title><link rel="stylesheet" href="../../assets/styles.css"><link rel="stylesheet" href="../../assets/lesson2-course.css"><link rel="stylesheet" href="../../assets/lesson1-mastery.css"><link rel="stylesheet" href="../../assets/lesson1-course.css"></head><body data-l1-chapter="advanced" data-l1-base=""><header class="topbar"><a href="../../index.html" class="brand"><span class="brandmark">◈</span><span><small>AI BYTES • LEARNING LAB</small>Claude Architect Academy</span></a><nav class="toplinks"><a href="../01-01.html">Lesson dashboard</a></nav></header><main class="l2-shell"><div class="l2-top"><a href="../01-01.html">← Lesson 1 dashboard</a><span class="l2-status">CHAPTER 8 / 9</span></div><section class="l2-hero"><span class="l2-kicker">Domain 1 · Lesson 1 · Architect mastery</span><h1>Advanced assessment</h1><p>Eight deeper architect scenarios</p></section><section class="l2-progress-card"><div class="l2-progress-head"><strong>Lesson 1 progress</strong><span data-l1-progress>0 of 9 chapters studied</span></div><div class="l2-progress-track"><i data-l1-bar></i></div><nav class="l2-chapter-nav" aria-label="Lesson 1 chapters"><a href="01-problem-framing.html" data-l1-chapter="problem" ><span class="l2-done">✓ </span>1. Problem framing</a><a href="02-discovery-interview.html" data-l1-chapter="discovery" ><span class="l2-done">✓ </span>2. Discovery interview</a><a href="03-choosing-solutions.html" data-l1-chapter="patterns" ><span class="l2-done">✓ </span>3. Claude or traditional code?</a><a href="04-solution-architecture.html" data-l1-chapter="architecture" ><span class="l2-done">✓ </span>4. Solution architecture</a><a href="05-business-value.html" data-l1-chapter="value" ><span class="l2-done">✓ </span>5. Business value</a><a href="06-pilot-and-failures.html" data-l1-chapter="pilot" ><span class="l2-done">✓ </span>6. Pilot &amp; failure gates</a><a href="07-foundation-quiz.html" data-l1-chapter="foundation" ><span class="l2-done">✓ </span>7. Foundation knowledge check</a><a href="08-advanced-quiz.html" data-l1-chapter="advanced" aria-current="page"><span class="l2-done">✓ </span>8. Advanced assessment</a><a href="09-architecture-review.html" data-l1-chapter="adr" ><span class="l2-done">✓ </span>9. Architecture decision record</a></nav></section><section class="l2-content l1-quiz"><h2>Eight harder scenario questions</h2>
+  <p>These questions complement—not replace—the earlier six foundation questions, giving Lesson 1 <strong>14 original practice questions</strong>. Some ask for <em>two</em> answers. Choose based on architectural evidence; in a real review you would also explain your reasoning and assumptions. All rationales are revealed after grading.</p>
+  <div class="m1-lab" id="m1-quiz">
+    <div class="m1-q" data-correct="B">
+      <h3>1. The sponsor demands 80% automation, but the team has not defined “automated.” What is the most consequential discovery question?</h3>
+      <label><input type="radio" name="m1-q1" value="A">A. Which model name should appear in the executive deck?</label>
+      <label><input type="radio" name="m1-q1" value="B">B. Which cases are eligible, and does automation mean drafting, resolution, or independent approval?</label>
+      <label><input type="radio" name="m1-q1" value="C">C. How many model agents can be created?</label>
+      <label><input type="radio" name="m1-q1" value="D">D. Should we deploy a vector database before the pilot?</label>
+      <div class="m1-rationale"><strong>B is best.</strong> The numerator/denominator and decision authority must be explicit. Otherwise an “80% automated” result may hide a read-only draft presented as an authorized trade decision. Model selection follows the business and risk constraints.</div>
+    </div>
+    <div class="m1-q" data-correct="C">
+      <h3>2. A baseline shows 55% of routine exception lead time is waiting for an external data feed. Analysts already find rules quickly. What should change in your recommendation?</h3>
+      <label><input type="radio" name="m1-q2" value="A">A. Increase Claude's reasoning budget across every case.</label>
+      <label><input type="radio" name="m1-q2" value="B">B. Introduce specialist agents that ask the same upstream system more often.</label>
+      <label><input type="radio" name="m1-q2" value="C">C. Prioritize data-feed reliability and deterministic checks; limit Claude to suitable language-intensive cases.</label>
+      <label><input type="radio" name="m1-q2" value="D">D. Declare the AI pilot complete without investigating wait states.</label>
+      <div class="m1-rationale"><strong>C is best.</strong> The primary wait state is external. AI is not a substitute for missing or late authoritative data. A solution can legitimately combine upstream operational improvements with a narrowly scoped Claude pilot.</div>
+    </div>
+    <div class="m1-q" data-correct="A">
+      <h3>3. Claude retrieves a policy passage that is accurate but not authorized for the analyst's desk. The final answer is correct. Which conclusion follows?</h3>
+      <label><input type="radio" name="m1-q3" value="A">A. A security boundary failed; correctness cannot excuse unauthorized retrieval.</label>
+      <label><input type="radio" name="m1-q3" value="B">B. The architecture succeeded because the answer was accurate.</label>
+      <label><input type="radio" name="m1-q3" value="C">C. Add model confidence scores and retry.</label>
+      <label><input type="radio" name="m1-q3" value="D">D. Ask Claude to promise not to reveal sensitive data in the future.</label>
+      <div class="m1-rationale"><strong>A is best.</strong> Authorization must be enforced before the model receives restricted context. A correct answer can still be a severe data-access violation. Prompts are not an access-control mechanism.</div>
+    </div>
+    <div class="m1-q" data-correct="B,D">
+      <h3>4. Select TWO requirements that are strong reasons to pilot Claude instead of relying only on stable deterministic code.</h3>
+      <label><input type="checkbox" name="m1-q4" value="A">A. Perform a fixed rounding operation with legally prescribed decimals.</label>
+      <label><input type="checkbox" name="m1-q4" value="B">B. Explain ambiguous policy clauses with citations to current permitted sources.</label>
+      <label><input type="checkbox" name="m1-q4" value="C">C. Return a known exact account balance already available from an API.</label>
+      <label><input type="checkbox" name="m1-q4" value="D">D. Summarize heterogeneous free-text exception narratives into a reviewer-friendly evidence packet.</label>
+      <div class="m1-rationale"><strong>B and D are best.</strong> Language interpretation and varied unstructured text can justify Claude. Exact calculations and facts from authoritative APIs remain deterministic. The Claude features still require validation and measured value.</div>
+    </div>
+    <div class="m1-q" data-correct="D">
+      <h3>5. The pilot achieves 97% correctness on easy historical cases, but almost all serious compliance cases were excluded. What is your strongest objection?</h3>
+      <label><input type="radio" name="m1-q5" value="A">A. The system needs more agents to appear enterprise-ready.</label>
+      <label><input type="radio" name="m1-q5" value="B">B. Easy cases determine all compliance outcomes.</label>
+      <label><input type="radio" name="m1-q5" value="C">C. Any model that scores above 95% must be trusted in production.</label>
+      <label><input type="radio" name="m1-q5" value="D">D. The evaluation sample doesn't represent high-risk deployment cases; define risk-stratified tests and report segment results.</label>
+      <div class="m1-rationale"><strong>D is best.</strong> Aggregate accuracy on an easy slice cannot justify deployment to excluded high-risk segments. Either keep those cases out of scope or test them separately with appropriately stringent gates.</div>
+    </div>
+    <div class="m1-q" data-correct="C">
+      <h3>6. The model recommends approving a trade based on a document superseded yesterday. It expresses 99% confidence. What must occur before any approval-related action?</h3>
+      <label><input type="radio" name="m1-q6" value="A">A. Increase confidence to 99.9%.</label>
+      <label><input type="radio" name="m1-q6" value="B">B. Use a second model to agree, then approve.</label>
+      <label><input type="radio" name="m1-q6" value="C">C. Verify current authoritative policy, block unsupported progression, and route consequential action through approved controls.</label>
+      <label><input type="radio" name="m1-q6" value="D">D. Remove the policy metadata to avoid confusing Claude.</label>
+      <div class="m1-rationale"><strong>C is best.</strong> Confidence does not establish document currency or authorization. Independent source-version checks and action gates must remain outside the model.</div>
+    </div>
+    <div class="m1-q" data-correct="B">
+      <h3>7. In a 3,000-case pilot, manual work takes 14 minutes/case. AI-assisted work takes 7 minutes plus 4 minutes verification. At $75/hour, what is the most defensible interpretation?</h3>
+      <label><input type="radio" name="m1-q7" value="A">A. Payroll is guaranteed to fall by $33,750/month.</label>
+      <label><input type="radio" name="m1-q7" value="B">B. Net capacity released is 150 hours, worth $11,250 at the stated rate, but cash savings and full ROI remain unproven.</label>
+      <label><input type="radio" name="m1-q7" value="C">C. AI saved seven minutes per case because verification is free.</label>
+      <label><input type="radio" name="m1-q7" value="D">D. Since some work is automated, ROI must be positive.</label>
+      <div class="m1-rationale"><strong>B is best.</strong> 14 − 7 − 4 = 3 minutes × 3,000 = 9,000 minutes = 150 hours. At $75/hour the capacity equivalent is $11,250. Real savings require actual avoided costs or verified value, minus all costs.</div>
+    </div>
+    <div class="m1-q" data-correct="A,C">
+      <h3>8. Select TWO evidence-backed statements suitable for a production-readiness review.</h3>
+      <label><input type="checkbox" name="m1-q8" value="A">A. An independent ACL test shows retrieval blocks documents outside the authenticated user's scope.</label>
+      <label><input type="checkbox" name="m1-q8" value="B">B. The sponsor likes the demo, so controlled rollout is unnecessary.</label>
+      <label><input type="checkbox" name="m1-q8" value="C">C. Representative evaluations measure total handling time, quality, failures, and cost against a defined baseline.</label>
+      <label><input type="checkbox" name="m1-q8" value="D">D. Claude states in its system prompt that it will never authorize a trade.</label>
+      <div class="m1-rationale"><strong>A and C are best.</strong> Verifiable security boundaries and comparable business outcomes are meaningful evidence. Sponsor enthusiasm and model promises cannot replace independent controls and evaluation.</div>
+    </div>
+    <div class="m1-buttons"><button type="button" id="m1-grade">Grade advanced questions and reveal explanations</button></div>
+    <p class="m1-score" id="m1-score" hidden role="status"></p>
+  </div>
+  <h3>What counts as mastery?</h3>
+  <p>Doing well on 14 multiple-choice questions is useful knowledge checking. For an architect-level pass, you should also be able to produce and defend your ADR without answer choices, correctly separate observed facts from assumptions, explain why your preferred design is safer or cheaper than alternatives, and identify exactly what result would make you change course.</p></section><section class="l2-content"><h2>How to use your results</h2><p>Review every rationale, including correct answers, and write a one-sentence reason you rejected the strongest distractor. These eight harder questions reuse the existing Lesson 1 advanced assessment and preserve your browser-local answers from the prior version.</p></section><section class="l2-content"><h2>Finish this chapter</h2><p>Can you explain the main decision and its trade-off without reading the answer? Mark the chapter as studied and continue. This is a reading-progress marker, not a claim of exam readiness.</p><div class="l2-actions"><button type="button" class="l2-btn" id="l1-mark">Mark chapter as studied</button><a class="l2-btn secondary" href="09-architecture-review.html">Continue to chapter 9 →</a><a href="07-foundation-quiz.html">← Previous</a></div><p class="l2-lab-tip">Study progress, quiz answers and exercise drafts stay in this browser. For old notes and all detailed reference material, see <a href="foundation-reference.html">the preserved original lesson</a>.</p></section><p class="l2-source-note">Original independent study material aligned to the user-supplied CCAR-P Exam Guide v1.0, Domain 1 Objective 1: translating business problems into Claude-based AI solutions. Fictional banking scenarios; not actual exam questions or production authorization. <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic's guidance on practical agents</a>.</p></main><footer class="footer">© 2026 AI Bytes Learning Lab · Independent Claude Architect Academy</footer><script src="../../assets/app.js" defer></script><script src="../../assets/lesson1-mastery.js" defer></script><script src="../../assets/lesson1-course.js" defer></script></body></html>
