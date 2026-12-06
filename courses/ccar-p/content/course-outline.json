@@ -22,8 +22,8 @@
           "domain": 1,
           "lesson": 2,
           "title": "Design an end-to-end AI system",
-          "status": "planned",
-          "url": null
+          "status": "published",
+          "url": "lessons/01-02.html"
         },
         {
           "number": 3,
@@ -31,8 +31,8 @@
           "domain": 1,
           "lesson": 3,
           "title": "Choose workflows, RAG, or autonomous agents",
-          "status": "planned",
-          "url": null
+          "status": "published",
+          "url": "lessons/01-03.html"
         },
         {
           "number": 4,
@@ -40,8 +40,8 @@
           "domain": 1,
           "lesson": 4,
           "title": "Orchestrate multiple collaborating agents",
-          "status": "planned",
-          "url": null
+          "status": "published",
+          "url": "lessons/01-04.html"
         },
         {
           "number": 5,
@@ -49,8 +49,8 @@
           "domain": 1,
           "lesson": 5,
           "title": "Decompose complex tasks safely",
-          "status": "planned",
-          "url": null
+          "status": "published",
+          "url": "lessons/01-05.html"
         },
         {
           "number": 6,
@@ -58,8 +58,8 @@
           "domain": 1,
           "lesson": 6,
           "title": "Tie architecture decisions to business outcomes",
-          "status": "planned",
-          "url": null
+          "status": "published",
+          "url": "lessons/01-06.html"
         }
       ]
     },
