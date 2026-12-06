@@ -18,7 +18,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout course source
+        uses: actions/checkout@v4
+      - name: Validate lesson map, links, and learning controls
+        run: python3 courses/ccar-p/tests/check_site.py
+      - name: Syntax-check browser learning components
+        run: |
+          node --check courses/ccar-p/assets/app.js
+          node --check courses/ccar-p/assets/domain1.js
   deploy:
+    needs: validate
     runs-on: ubuntu-latest
     environment:
       name: github-pages
