@@ -25,11 +25,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate lesson map, links, and learning controls
         run: python3 courses/ccar-p/tests/check_site.py
-      - name: Syntax-check browser learning components
+      - name: Run synthetic end-to-end architecture regression tests\n        run: |\n          cd courses/ccar-p/labs/lesson2_end_to_end\n          python3 -m unittest discover -s tests -v\n      - name: Syntax-check browser learning components
         run: |
           node --check courses/ccar-p/assets/app.js
           node --check courses/ccar-p/assets/domain1.js
-          node --check courses/ccar-p/assets/lesson1-mastery.js
+          node --check courses/ccar-p/assets/lesson1-mastery.js\n          node --check courses/ccar-p/assets/lesson2-course.js\n          node --check courses/ccar-p/assets/lesson2-mastery.js
   deploy:
     needs: validate
     runs-on: ubuntu-latest
