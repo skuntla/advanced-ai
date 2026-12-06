@@ -72,6 +72,7 @@ next?.addEventListener('click',()=>{stopAnimation();stepForward()});
 back?.addEventListener('click',()=>{stopAnimation();select(position-1)});
 play?.addEventListener('click',()=>{
  if(timer!==null){stopAnimation();return}
+ stopVoice();
  if(position===content.steps.length-1)select(0);
  play.textContent='Ⅱ Pause visual lesson';
  timer=setInterval(stepForward,8500);
@@ -87,7 +88,7 @@ if(!speechAvailable && listen){
 listen?.addEventListener('click',()=>{
  if(!synth)return;
  if(speaking){stopVoice();return}
- stopVoice();
+ stopAnimation();stopVoice();
  const script=content.steps[position].narration;
  const utterance=new SpeechSynthesisUtterance(script);
  utterance.lang='en-US';
