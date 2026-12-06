@@ -18,13 +18,20 @@ const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
 const q=s=>document.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
 const id=document.body.dataset.l1Chapter||'';
 const finished=()=>chapters.filter(c=>state[c[0]]).length;
+const explained=(id)=>{
+ try{const t=JSON.parse(localStorage.getItem('ccarp-lesson1-teach-v1:'+id)||'{}')||{};
+  return (t.answer||'').trim().length>=70 && [0,1,2].every(i=>t.checks?.[i]===true);
+ }catch{return false}
+};
+const explainedCount=()=>chapters.filter(c=>explained(c[0])).length;
 function paint(){
  const n=finished(),pct=Math.round(n*100/chapters.length);
  all('[data-l1-progress]').forEach(el=>el.textContent=n+' of '+chapters.length+' chapters studied ('+pct+'%)');
+ all('[data-l1-teach-progress]').forEach(el=>el.textContent=explainedCount()+' of '+chapters.length+' explanations self-reviewed');
  all('[data-l1-bar]').forEach(el=>el.style.width=pct+'%');
  all('[data-l1-chapter]').forEach(el=>{
   el.classList.toggle('done',!!state[el.dataset.l1Chapter]);
-  const s=el.querySelector('.l2-state');if(s)s.textContent=state[el.dataset.l1Chapter]?'✓ Studied':'Not studied yet';
+  const s=el.querySelector('.l2-state');if(s)s.textContent=state[el.dataset.l1Chapter]?(explained(el.dataset.l1Chapter)?'✓ Studied · teach-back self-reviewed':'✓ Studied'):explained(el.dataset.l1Chapter)?'Teach-back self-reviewed':'Not studied yet';
  });
  const mark=q('#l1-mark');if(mark&&id)mark.textContent=state[id]?'✓ Marked studied · Undo':'Mark chapter as studied';
  const resume=q('#l1-continue');if(resume){const next=chapters.find(c=>!state[c[0]]),prefix=document.body.dataset.l1Base||'';resume.href=prefix+(next?next[1]:chapters[8][1]);resume.textContent=next?'Continue: '+next[2]+' →':'Review your architecture memo →';}
@@ -36,6 +43,7 @@ q('#l1-mark')?.addEventListener('click',()=>{
  paint();
 });
 paint();
+window.addEventListener('l1-teach-updated',paint);
 const flow=q('#l1-flow');
 if(flow){
  const stages=[
