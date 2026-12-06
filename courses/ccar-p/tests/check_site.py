@@ -100,7 +100,7 @@ assert len(chapter_files)==8
 for path in chapter_files:
     relative=Path('lessons/02')/path
     body=(root/relative).read_text(encoding='utf-8')
-    assert 3000<len(body)<16000, f'Chapter should be focused and short: {path}'
+    assert 4000<len(body)<26000, f'Chapter should be focused and short: {path}'
     assert 'data-l2-chapter=' in body and 'id="l2-mark"' in body
     assert 'data-l2-progress' in body and 'data-l2-bar' in body
     assert '../../assets/lesson2-course.js' in body
@@ -108,6 +108,21 @@ for path in chapter_files:
     assert '../../assets/lesson2-course.css' in body
     assert '../../assets/lesson2-mastery.css' in body
     assert '../../assets/academy-polish.css' in body
+    assert 'id="l2-guided"' in body and 'id="l2-interview"' in body
+    assert 'id="l2-teach-back"' in body, f'Teach-back missing: {path}'
+    assert 'data-l2-teach-progress' in body and 'data-l2-interview-progress' in body
+    assert body.count('data-teach-step=')==4, f'Four guided steps expected: {path}'
+    assert body.count('data-l2-diagram-node=')==4, f'Animated diagram node count: {path}'
+    for control in ('data-teach-listen','data-teach-speed','data-teach-narration',
+                    'data-teach-answer','data-teach-cues',
+                    'data-interview-prompt','data-interview-clock',
+                    'data-interview-start','data-interview-followup',
+                    'data-interview-model','data-interview-criteria'):
+        assert control in body, f'Missing {control} in {path}'
+    assert '../../assets/lesson2-teach-content.js' in body
+    assert '../../assets/lesson2-teacher.js' in body
+    assert '../../assets/lesson1-teacher.css' in body
+    assert '../../assets/lesson2-teacher.css' in body
     assert f'02/{path}' in hub, f'Dashboard missing {path}'
     ids=re.findall(' id="([^"]+)"',body)
     assert len(ids)==len(set(ids)), f'Duplicate IDs in {path}'
@@ -125,8 +140,20 @@ memo2=(root/'lessons/02/08-architecture-review.html').read_text()
 assert memo2.count('data-m2-field=')==6 and 'id="m2-export"' in memo2
 archive=(root/'lessons/02/foundation-reference.html').read_text()
 assert archive.count('class="d1-question"')==5, 'Original Lesson 2 foundation preserved'
-for name in ('lesson2-course.js','lesson2-course.css','lesson2-mastery.js','lesson2-mastery.css'):
+for name in ('lesson2-course.js','lesson2-course.css','lesson2-mastery.js',
+             'lesson2-mastery.css','lesson2-teach-content.js','lesson2-teacher.js',
+             'lesson2-teacher.css'):
     assert (root/'assets'/name).is_file()
+teach2=(root/'assets/lesson2-teach-content.js').read_text(encoding='utf-8')
+assert teach2.count('headline:')==8 and teach2.count('interview:')==8
+assert teach2.count('followup:')==8 and teach2.count('exampleSimple:')==8
+assert teach2.count('exampleArchitect:')==8
+teacher2=(root/'assets/lesson2-teacher.js').read_text(encoding='utf-8')
+assert 'SpeechSynthesisUtterance' in teacher2
+assert 'data-l2-diagram-node' in teacher2 and 'data-interview-start' in teacher2
+assert 'ccarp-lesson2-teach-v1:' in teacher2
+assert 'data-l2-teach-progress' in hub and 'data-l2-interview-progress' in hub
+assert 'interviewCount' in (root/'assets/lesson2-course.js').read_text(encoding='utf-8')
 lab=root/'labs/lesson2_end_to_end'
 for name in ('README.md','policy_pipeline.py','tests/test_policy_pipeline.py'):
     assert (lab/name).is_file()
