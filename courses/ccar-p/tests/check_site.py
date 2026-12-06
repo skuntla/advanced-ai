@@ -42,26 +42,54 @@ lesson1chapters=(
 )
 for c in lesson1chapters:
     body=(root/'lessons/01'/c).read_text(encoding='utf-8')
-    assert 4000<len(body)<23500, f'Chapter too large or incomplete: {c}'
-    assert 'data-l1-chapter=' in body and 'id="l1-mark"' in body
-    assert 'data-l1-progress' in body and 'data-l1-bar' in body
-    assert 'data-l1-teach-progress' in body, f'Missing explain-back progress in {c}'
-    assert 'id="l1-guided"' in body and 'id="l1-teach-back"' in body
-    assert body.count('data-teach-step=')==4, f'Missing staged visual explanation in {c}'
-    assert 'data-teach-narration' in body and 'data-teach-listen' in body
-    assert 'data-teach-answer' in body and 'data-teach-cues' in body
-    assert '../../assets/lesson1-teach-content.js' in body
-    assert '../../assets/lesson1-teacher.js' in body
-    assert '../../assets/academy-polish.css' in body
-    assert '../../assets/lesson1-teacher.css' in body
-
-    assert '../../assets/lesson1-course.js' in body
-    assert '../../assets/lesson2-course.css' in body
-    assert '../../assets/lesson1-mastery.js' in body
     assert f'01/{c}' in hub1
     ids=re.findall(' id="([^"]+)"',body)
     assert len(ids)==len(set(ids)), f'Duplicate HTML IDs in {c}'
-assert 'id="l1-flow"' in (root/'lessons/01/01-problem-framing.html').read_text()
+    if c == '01-problem-framing.html':
+        # Reference teaching format: one visible concept, optional explanation,
+        # automatic position saving, and one next-step action.
+        assert 15000 < len(body) < 27000
+        assert body.count('data-t1-step=') == 5
+        assert body.count('data-t1-response') == 5
+        assert body.count('data-t1-reveal') == 5
+        assert body.count('data-t1-answer') == 5
+        assert body.count('data-t1-listen') == 5
+        assert 'id="t1-next"' in body and 'id="t1-previous"' in body
+        assert 'id="t1-progress-bar"' in body
+        assert 'data-topic-visual' in body
+        assert '../../assets/lesson1-topic1-simple.css' in body
+        assert '../../assets/lesson1-topic1-simple.js' in body
+        assert 'id="l1-flow"' not in body
+        assert 'id="l1-guided"' not in body
+        assert 'data-teach-step=' not in body
+        assert '02-discovery-interview.html' in body
+        assert 'foundation-reference.html' in body
+    else:
+        # The remaining eight chapters are unchanged during the Topic 1 pilot.
+        assert 4000<len(body)<23500, f'Chapter too large or incomplete: {c}'
+        assert 'data-l1-chapter=' in body and 'id="l1-mark"' in body
+        assert 'data-l1-progress' in body and 'data-l1-bar' in body
+        assert 'data-l1-teach-progress' in body
+        assert 'id="l1-guided"' in body and 'id="l1-teach-back"' in body
+        assert body.count('data-teach-step=')==4
+        assert 'data-teach-narration' in body and 'data-teach-listen' in body
+        assert 'data-teach-answer' in body and 'data-teach-cues' in body
+        assert '../../assets/lesson1-teach-content.js' in body
+        assert '../../assets/lesson1-teacher.js' in body
+        assert '../../assets/academy-polish.css' in body
+        assert '../../assets/lesson1-teacher.css' in body
+        assert '../../assets/lesson1-course.js' in body
+        assert '../../assets/lesson2-course.css' in body
+        assert '../../assets/lesson1-mastery.js' in body
+# Additional test for the chapter's independent progression contract.
+topic_controller=(root/'assets/lesson1-topic1-simple.js').read_text(encoding='utf-8')
+assert 'ccarp-lesson1-topic1-v1' in topic_controller
+assert 'ccarp-lesson1-chapters-v1' in topic_controller
+assert "chapters.problem=true" in topic_controller
+assert 'saved.notes' in topic_controller and 'saved.revealed' in topic_controller
+assert "window.location.assign('02-discovery-interview.html')" in topic_controller
+assert 'SpeechSynthesisUtterance' in topic_controller
+assert (root/'assets/lesson1-topic1-simple.css').is_file()
 assert 'id="m1-discovery"' in (root/'lessons/01/02-discovery-interview.html').read_text()
 assert 'data-m1-decision data-correct=' in (root/'lessons/01/03-choosing-solutions.html').read_text()
 assert 'id="l1-system"' in (root/'lessons/01/04-solution-architecture.html').read_text()
