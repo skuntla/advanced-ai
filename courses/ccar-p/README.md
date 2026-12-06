@@ -6,9 +6,9 @@ This is **independent educational material**. It is not an Anthropic-endorsed co
 
 ## Current state
 
-- **One fully written lesson**: [Domain 1 / Lesson 1: Translate business problems into Claude-based AI solutions](lessons/01-01.html).
-- All **38 lesson slots** mapped to seven domains in [`content/course-outline.json`](content/course-outline.json). Remaining 37 slots are **planned**, not written or completed.
-- Lesson 1 includes detailed explanations, diagrams, source references, comparison tables, synthetic banking case study, interactive business-value calculator, browser-saved architecture worksheet, exported proposal, six original practice questions with scoring and rationales, and progress tracking.
+- **All six Domain 1 lessons published**: [Start the complete Solution Design & Architecture pathway](index.html#domain-1), with a full lesson page for each of the six official blueprint objectives.
+- All **38 lesson slots** mapped to seven domains in [`content/course-outline.json`](content/course-outline.json). Domain 1's six lessons are **published**, and the remaining 32 slots in Domains 2–7 are **planned**, not yet authored.
+- Lesson 1 retains its full original material and revised Q&A. Lessons 2–6 each add in-depth explanations, diagrams, trade-off tables, a risk analysis, an independent architecture worksheet, one hands-on interactive explorer/trace/decision/calculator, five original certification-style questions with rationale, export, and local progress tracking. Domain 1 includes 31 original quiz questions across its six lessons.
 - No authentication, network requests, data collection, subscription, or external runtime dependencies. The interactive state is only stored in the browser's `localStorage`.
 
 ## Preview
@@ -29,7 +29,9 @@ Then visit `http://localhost:8000`.
 index.html                       Course catalog: 38 slots / 7 domains
 assets/styles.css                Responsive styling and print view
 assets/app.js                    Interactive calculator, form, quiz, local progress
-lessons/01-01.html              Published full lesson
+lessons/01-01.html              Published Lesson 1, with all six curated follow-up explanations
+lessons/01-02.html…01-06.html  Published Lessons 2–6, with interactive architecture labs
+assets/domain1.css, domain1.js  Browser-side interactive learning components
 content/course-outline.json     Machine-readable curriculum metadata
 content/LESSON-AUTHORING.md     How to append and publish lessons
 tests/check_site.py             Dependency-free structural tests
