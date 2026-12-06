@@ -50,6 +50,7 @@ for c in lesson1chapters:
     assert body.count('data-teach-step=')==4, f'Missing staged visual explanation in {c}'
     assert 'data-teach-narration' in body and 'data-teach-listen' in body
     assert 'data-teach-answer' in body and 'data-teach-cues' in body
+    assert 'data-teach-listen-all' in body, f'Guided narration option missing: {path}'
     assert '../../assets/lesson1-teach-content.js' in body
     assert '../../assets/lesson1-teacher.js' in body
     assert '../../assets/academy-polish.css' in body
@@ -151,6 +152,7 @@ assert teach2.count('exampleArchitect:')==8
 teacher2=(root/'assets/lesson2-teacher.js').read_text(encoding='utf-8')
 assert 'SpeechSynthesisUtterance' in teacher2
 assert 'data-l2-diagram-node' in teacher2 and 'data-interview-start' in teacher2
+assert 'listenAll?.addEventListener' in teacher2 and 'u.onend' in teacher2
 assert 'ccarp-lesson2-teach-v1:' in teacher2
 assert 'data-l2-teach-progress' in hub and 'data-l2-interview-progress' in hub
 assert 'interviewCount' in (root/'assets/lesson2-course.js').read_text(encoding='utf-8')
