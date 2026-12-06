@@ -10,7 +10,7 @@ if(!content||!root)return;
 const get=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
 const key='ccarp-lesson1-teach-v1:'+id;
 let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{state={}};
-const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
+const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{};window.dispatchEvent(new Event('l1-teach-updated'));};
 const speechAvailable=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance!=='undefined';
 const synth=speechAvailable?window.speechSynthesis:null;
 const title=get('[data-teach-title]'),out=get('[data-teach-narration]'),insight=get('[data-teach-insight]'),probe=get('[data-teach-question]');
