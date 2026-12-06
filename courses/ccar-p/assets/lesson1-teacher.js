@@ -7,7 +7,7 @@ const id=document.body.dataset.l1Chapter;
 const content=window.L1_TEACH_CONTENT?.[id];
 const root=document.getElementById('l1-guided');
 if(!content||!root)return;
-const get=(s,r=root)=>r.querySelector(s), all=(s,r=root)=>[...r.querySelectorAll(s)];
+const get=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)];
 const key='ccarp-lesson1-teach-v1:'+id;
 let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{state={}};
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
@@ -57,7 +57,7 @@ play?.addEventListener('click',()=>{
  if(timer!==null){stopAnimation();return}
  if(position===content.steps.length-1)select(0);
  play.textContent='Ⅱ Pause visual lesson';
- timer=setInterval(stepForward,4300);
+ timer=setInterval(stepForward,8500);
 });
 if(!speechAvailable && listen){
  listen.disabled=true;listen.title='Browser narration is unavailable; the full transcript remains visible';
@@ -92,7 +92,7 @@ if(exampleSimple)exampleSimple.textContent=content.exampleSimple;
 if(exampleAdvanced)exampleAdvanced.textContent=content.exampleArchitect;
 if(explain)explain.hidden=!state.revealed;
 function reviewStatus(){
- const checked=all('input[data-teach-check]',root).filter(c=>c.checked).length;
+ const checked=all('input[data-teach-check]').filter(c=>c.checked).length;
  const total=content.cues.length;
  const length=(text?.value||'').trim().length;
  if(status)status.textContent=length<70?
