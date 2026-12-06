@@ -15,13 +15,17 @@ const speechAvailable=typeof window.speechSynthesis!=='undefined'&&typeof window
 const synth=speechAvailable?window.speechSynthesis:null;
 const title=get('[data-teach-title]'),out=get('[data-teach-narration]'),insight=get('[data-teach-insight]'),probe=get('[data-teach-question]');
 const stageButtons=all('[data-teach-step]'),count=get('[data-teach-count]'),meter=get('[data-teach-meter]');
-const play=get('[data-teach-play]'),next=get('[data-teach-next]'),back=get('[data-teach-back]'),listen=get('[data-teach-listen]'),speed=get('[data-teach-speed]');
+const play=get('[data-teach-play]'),next=get('[data-teach-next]'),back=get('[data-teach-back]'),listen=get('[data-teach-listen]'),listenAll=get('[data-teach-listen-all]'),speed=get('[data-teach-speed]');
 const text=get('[data-teach-answer]'),checks=all('input[data-teach-check]'),explain=get('[data-teach-example]'),reveal=get('[data-teach-reveal]');
 const compare=get('[data-teach-compare]'),status=get('[data-teach-status]');
 let position=Math.min(content.steps.length-1,Math.max(0,Number(state.position)||0)),timer=null,speaking=false;
+let journeyToken=0,listeningJourney=false;
 function stopVoice(){
+ journeyToken++;listeningJourney=false;
  if(synth){try{synth.cancel()}catch{}}
- speaking=false;if(listen)listen.textContent='🔊 Listen to this explanation';
+ speaking=false;
+ if(listen)listen.textContent='🔊 Listen to this explanation';
+ if(listenAll)listenAll.textContent='🔊 Listen through 4 steps';
 }
 function stopAnimation(){
  if(timer!==null){clearInterval(timer);timer=null}
@@ -72,6 +76,10 @@ play?.addEventListener('click',()=>{
  play.textContent='Ⅱ Pause visual lesson';
  timer=setInterval(stepForward,8500);
 });
+if(!speechAvailable && listenAll){
+ listenAll.disabled=true;listenAll.title='Browser narration unavailable; all transcripts are visible';
+ listenAll.textContent='Audio not available';
+}
 if(!speechAvailable && listen){
  listen.disabled=true;listen.title='Browser narration is unavailable; the full transcript remains visible';
  listen.textContent='Transcript available below';
@@ -89,6 +97,30 @@ listen?.addEventListener('click',()=>{
  utterance.onerror=()=>{speaking=false;if(listen)listen.textContent='🔊 Listen to this explanation'};
  speaking=true;listen.textContent='■ Stop narration';
  synth.speak(utterance);
+});
+/* Narration-driven animation: advance only when spoken stage finishes.
+   This avoids voice/diagram desynchronization from fixed playback timers. */
+listenAll?.addEventListener('click',()=>{
+ if(!synth)return;
+ if(listeningJourney){stopVoice();return;}
+ stopAnimation();stopVoice();position=0;render();
+ listeningJourney=true;speaking=true;
+ const token=++journeyToken;
+ listenAll.textContent='■ Stop guided listening';
+ function speakCurrent(){
+  if(!listeningJourney||token!==journeyToken)return;
+  const u=new SpeechSynthesisUtterance(content.steps[position].narration);
+  u.lang='en-US';u.rate=Number(speed?.value)||0.95;u.pitch=1;
+  u.onend=()=>{
+   if(!listeningJourney||token!==journeyToken)return;
+   if(position<content.steps.length-1){
+     position++;render();speakCurrent();
+   }else stopVoice();
+  };
+  u.onerror=()=>{if(token===journeyToken)stopVoice()};
+  try{synth.speak(u)}catch{stopVoice()}
+ }
+ speakCurrent();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAnimation();stopVoice()}});
 window.addEventListener('pagehide',()=>{stopAnimation();stopVoice()});
