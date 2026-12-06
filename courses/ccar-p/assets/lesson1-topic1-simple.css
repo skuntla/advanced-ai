@@ -1,0 +1,68 @@
+/* Lesson 1 / Topic 1: focused, explain-first learning experience.
+   A single concept is visible at a time. This does not restyle other lessons. */
+.t1-shell{max-width:800px;margin:0 auto;padding:26px 20px 76px}
+.t1-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 0 24px}
+.t1-header a{font-size:13px;font-weight:750;text-decoration:none;color:#465edb}
+.t1-overline{font-size:11px;color:#64718e;text-transform:uppercase;letter-spacing:.13em;font-weight:800}
+.t1-heading{margin:0 0 24px}
+.t1-heading h1{font-size:clamp(26px,4.5vw,37px);font-weight:830;letter-spacing:-.045em;line-height:1.18;color:#202c50;margin:8px 0 10px}
+.t1-heading p{color:#5d6884;font-size:15px;line-height:1.65;max-width:680px;margin:0}
+.t1-progress{border:1px solid #e1e6f5;border-radius:16px;background:#fff;padding:17px 20px;margin:0 0 20px;box-shadow:0 6px 22px rgba(43,65,136,.035)}
+.t1-progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.t1-progress-row strong{color:#2b375c;font-size:13px}
+.t1-progress-row span{color:#67738d;font-size:12px;font-weight:650}
+.t1-track{height:7px;border-radius:99px;overflow:hidden;background:#e9ecf8;margin-top:11px}
+.t1-track>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4c75ed,#8665e8);border-radius:99px;transition:width .2s}
+.t1-topic{background:#fff;border:1px solid #e0e7f3;border-radius:21px;box-shadow:0 14px 42px rgba(49,64,124,.06);padding:31px 35px 26px;overflow:hidden}
+.t1-topic[hidden],.t1-answer[hidden]{display:none!important}
+.t1-step-eyebrow{color:#576ad5;letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:850;margin:0 0 8px}
+.t1-topic h2{font-size:clamp(22px,3.6vw,29px);line-height:1.23;letter-spacing:-.035em;color:#263152;margin:0 0 20px}
+.t1-topic h3{font-size:16px;line-height:1.45;color:#28375e;margin:22px 0 10px;letter-spacing:-.016em}
+.t1-topic p,.t1-topic li{font-size:14.5px;line-height:1.85;color:#475572}
+.t1-topic p{margin:10px 0 14px}
+.t1-topic ul{margin:10px 0 16px;padding-left:22px}
+.t1-topic li{margin-bottom:6px}
+.t1-topic strong{color:#273865}
+.t1-sentence{background:#f1f4ff;border-left:4px solid #6478e9;padding:15px 17px;border-radius:0 11px 11px 0;color:#344579;font-size:14px;line-height:1.7;margin:18px 0}
+.t1-example{background:#f8faff;border:1px solid #e3e9fa;border-radius:13px;padding:17px 19px;margin:18px 0}
+.t1-example h3{font-size:13px;margin:0 0 9px;text-transform:uppercase;letter-spacing:.055em;color:#5f6ee0}
+.t1-example p{margin:8px 0;font-size:13.5px}
+.t1-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.t1-comparison>div{background:#f7f9ff;border:1px solid #e0e6f8;border-radius:11px;padding:14px 16px}
+.t1-comparison strong{display:block;font-size:12px;margin:0 0 7px;color:#4558c6}
+.t1-comparison p{font-size:13px;margin:0;line-height:1.7}
+.t1-comparison .t1-neutral{background:#fff9ef;border-color:#f1e2c7}
+.t1-comparison .t1-neutral strong{color:#966729}
+.t1-visual{margin:21px 0 17px;padding:15px 13px;background:#fafbff;border:1px solid #e1e6fa;border-radius:13px}
+.t1-visual svg{display:block;width:100%;max-height:170px}
+.t1-visual figcaption{font-size:11px;line-height:1.6;color:#68768f;margin:8px 4px 0}
+.t1-takeaway{display:flex;gap:12px;background:#f0f3ff;border:1px solid #d9e2fe;border-radius:12px;padding:15px 17px;margin:20px 0}
+.t1-takeaway .t1-dot{flex-shrink:0;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#dbe3ff;color:#415ad7;font-weight:850;font-size:13px}
+.t1-takeaway div:last-child{font-size:13.5px;color:#35476e;line-height:1.7}
+.t1-reflect{border-top:1px solid #e5e9f5;margin-top:25px;padding-top:24px}
+.t1-reflect h3{font-size:17px;margin:0 0 6px}
+.t1-reflect .t1-prompt{font-size:14px;font-weight:710;color:#31416a;line-height:1.65;margin:8px 0 16px}
+.t1-reflect .t1-hint{font-size:12px;color:#74809b;line-height:1.65;margin:7px 0}
+.t1-reflect label{display:block;font-size:12px;font-weight:750;color:#4a5874;margin:0 0 6px}
+.t1-reflect textarea{width:100%;box-sizing:border-box;min-height:105px;background:#fff;border:1px solid #cdd6f1;border-radius:11px;padding:13px 15px;font:inherit;font-size:13.5px;line-height:1.7;color:#28375b;resize:vertical}
+.t1-reflect textarea:focus-visible{outline:3px solid #b5c2fa;outline-offset:2px}
+.t1-reveal{margin-top:12px;background:#fff;color:#4d5dc7;border:1px solid #c4d0f5;border-radius:10px;padding:11px 16px;min-height:44px;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.t1-reveal:hover{background:#f1f4ff}
+.t1-answer{margin-top:13px;border:1px solid #dbe2f6;background:#f8f9ff;border-radius:12px;padding:17px 19px}
+.t1-answer h4{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5365d5;margin:0 0 6px}
+.t1-answer p{font-size:13.5px;margin:0 0 14px;line-height:1.78}
+.t1-answer p:last-child{margin-bottom:0}
+.t1-foot{display:flex;justify-content:space-between;gap:13px;align-items:center;flex-wrap:wrap;margin:20px 0 0}
+.t1-foot button{font:inherit;font-size:13px;font-weight:750;min-height:45px;border-radius:10px;cursor:pointer;padding:11px 17px}
+.t1-prev{background:transparent;border:1px solid #d2daf0;color:#536181}
+.t1-next{background:linear-gradient(110deg,#3c65f0,#6e57e4);border:1px solid transparent;color:#fff;box-shadow:0 6px 15px rgba(69,84,209,.18)}
+.t1-next:hover{background:linear-gradient(110deg,#2b53d6,#5942cc)}
+.t1-prev[hidden]{visibility:hidden}
+.t1-status{font-size:12px;color:#71809a;margin-top:15px;text-align:center}
+.t1-listen{background:none;border:none;color:#5361c5;font-size:12px;font-weight:720;cursor:pointer;padding:5px 0;margin:4px 0 8px}
+.t1-listen:hover{text-decoration:underline}
+.t1-listen:disabled{color:#8d96aa;cursor:default}
+.t1-finished{font-size:12px;color:#5967a6;margin:7px 0 0}
+@media(max-width:650px){.t1-shell{padding:18px 13px 58px}.t1-topic{padding:23px 19px 21px;border-radius:16px}.t1-comparison{grid-template-columns:1fr}.t1-header{margin-bottom:16px}.t1-foot{flex-wrap:nowrap}.t1-foot button{padding:11px 12px}.t1-topic p,.t1-topic li{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.t1-track>span{transition:none}}
+@media print{.t1-topic[hidden]{display:block!important;page-break-before:always}.t1-foot,.t1-reveal,.t1-listen{display:none!important}}
