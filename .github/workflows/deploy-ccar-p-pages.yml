@@ -14,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: ccarp-pages-lesson1-modular
+  group: ccarp-pages-visual-teaching-v3
   cancel-in-progress: true
 
 jobs:
