@@ -29,6 +29,7 @@ jobs:
         run: |
           node --check courses/ccar-p/assets/app.js
           node --check courses/ccar-p/assets/domain1.js
+          node --check courses/ccar-p/assets/lesson1-mastery.js
   deploy:
     needs: validate
     runs-on: ubuntu-latest
