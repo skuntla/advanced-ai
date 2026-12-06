@@ -98,3 +98,23 @@ An AI investigation of a fictional $25 million flagged trade recommends approval
 **Architecture principle:** *Use probabilistic models to interpret and explain; use deterministic and authorized systems to calculate, validate, and approve.*
 
 **Exam alignment:** Domain 1, Objective 1—translate business problems into Claude-based solutions. Related deep dives include Domain 3 integration/authorization and Domain 5 risk/governance. Original educational material, not official exam-bank content.
+
+## Q6 — Where does Claude add value beyond deterministic software? (Select two)
+
+**Scenario:** An enterprise compares four workflows: fixed numerical calculations; synthesizing answers from lengthy, varied policy documents; queries already answered exactly by authorized APIs; and normalizing unstructured exception descriptions into investigation summaries.
+
+**Strong Claude candidates:**
+- **Policy synthesis (B):** Interpret natural-language documents, retrieve and combine relevant current sources, and communicate grounded answers. Authorization and source verification remain application responsibilities.
+- **Exception summarization (D):** Convert variable, unstructured case narratives into consistent, structured summaries, subject to schema checks, factual verification, and escalation for uncertainty.
+
+**Weaker candidates:**
+- **Fixed calculations (A):** Reliable deterministic formulas are generally the proper source for exact arithmetic.
+- **Exact API lookups (C):** Use authoritative APIs directly when they already provide the needed facts. An LLM may be unnecessary unless a separately established requirement calls for language interpretation or presentation.
+
+**Architectural rule:** *Introduce probabilistic language reasoning where variable text and synthesis justify it; retain explicit, independently verifiable software for exact data, calculations, and authority.*
+
+**Practice checkpoint:** Recognizing the preferred options is a useful initial assessment, but unprompted design work is needed to demonstrate architecture mastery. The next recommended exercise is an enterprise trade-exception solution proposal: discover the problem, separate deterministic versus Claude responsibilities, identify approval boundaries, select the simplest feasible design, and define pilot evidence.
+
+**Status:** All six original lesson practice topics now have reviewed, curated explanations. This public educational material excludes personal quiz scores and individual assessment records.
+
+**Blueprint alignment:** CCAR-P v1.0, Domain 1, Objective 1 — translating business problems into Claude-based solutions. This is original independent teaching material, not official exam content.
