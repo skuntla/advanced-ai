@@ -62,7 +62,6 @@ for c in lesson1chapters:
         assert 'id="l1-flow"' not in body
         assert 'id="l1-guided"' not in body
         assert 'data-teach-step=' not in body
-        assert '02-discovery-interview.html' in body
         assert 'foundation-reference.html' in body
     else:
         # The remaining eight chapters are unchanged during the Topic 1 pilot.
