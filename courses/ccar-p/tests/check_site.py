@@ -19,31 +19,49 @@ for item in published:
 assert 'assets/domain1.js' in index
 for asset in ('assets/styles.css','assets/app.js','assets/domain1.css','assets/domain1.js'):
     assert (root/asset).is_file(), f'Missing asset: {asset}'
-first=(root/'lessons/01-01.html').read_text(encoding='utf-8')
-assert first.count('class="question"')==6
-for key in ('volume','minutes','resolution','rate','download-proposal','grade-quiz'):
-    assert f'id="{key}"' in first
-# Lesson 1 architect mastery extension: preserve foundation + verify enhancements.
+# Lesson 1 architect mastery v2 — short chapters + archived full source.
 import re
-mastery=(root/'lessons/01-01.html').read_text(encoding='utf-8')
-assert mastery.count('class="question"')==6, 'Original six questions preserved'
-assert mastery.count('class="m1-q"')==8, 'Expected eight advanced architect questions'
-assert mastery.count('data-m1-ask=')==6, 'Six interview discovery branches required'
-assert mastery.count('data-m1-decision data-correct=')==4, 'Four pattern decision challenges required'
-assert mastery.count('data-m1-field=')==6, 'Six architecture memo fields required'
-assert mastery.count('data-m1-rubric')==6, 'Six independent self-review rubric items required'
-for name in ('lesson1-mastery.js','lesson1-mastery.css'):
-    assert (root/'assets'/name).exists(), f'Missing mastery asset: {name}'
-    assert '../assets/'+name in mastery, f'Missing page reference: {name}'
-for id in ('m1-mastery','m1-discovery-workshop','m1-choice-lab','m1-architecture',
-           'm1-pilot','m1-failure','m1-memo','m1-advanced-quiz','m1-export',
-           'm1-grade','m1-score'):
-    assert f'id="{id}"' in mastery, f'Mastery section/control missing: {id}'
-ids=re.findall(' id="([^"]+)"',mastery)
-assert len(ids)>=45, 'HTML id extraction unexpectedly empty or incomplete'
-assert len(ids)==len(set(ids)), 'Duplicate HTML ids in Lesson 1'
-assert 'https://platform.claude.com/docs/en/test-and-evaluate/develop-tests' in mastery
-assert len(mastery)>80000, 'Architect mastery content appears truncated'
+hub1=(root/'lessons/01-01.html').read_text(encoding='utf-8')
+assert 3000<len(hub1)<11000, 'Lesson 1 dashboard should be short'
+assert 'data-l1-progress' in hub1 and 'id="l1-continue"' in hub1
+original1=(root/'lessons/01/foundation-reference.html').read_text(encoding='utf-8')
+assert len(original1)>90000, 'Original lesson and worked reviews not preserved'
+assert original1.count('class="question"')==6
+assert original1.count('class="m1-q"')==8
+assert 'id="review-notes"' in original1
+assert 'id="m1-discovery"' in original1
+for key in ('volume','minutes','resolution','rate','download-proposal','grade-quiz'):
+    assert f'id="{key}"' in original1
+lesson1chapters=(
+ '01-problem-framing.html','02-discovery-interview.html',
+ '03-choosing-solutions.html','04-solution-architecture.html',
+ '05-business-value.html','06-pilot-and-failures.html',
+ '07-foundation-quiz.html','08-advanced-quiz.html',
+ '09-architecture-review.html'
+)
+for c in lesson1chapters:
+    body=(root/'lessons/01'/c).read_text(encoding='utf-8')
+    assert 4000<len(body)<17000, f'Chapter too large or incomplete: {c}'
+    assert 'data-l1-chapter=' in body and 'id="l1-mark"' in body
+    assert 'data-l1-progress' in body and 'data-l1-bar' in body
+    assert '../../assets/lesson1-course.js' in body
+    assert '../../assets/lesson2-course.css' in body
+    assert '../../assets/lesson1-mastery.js' in body
+    assert f'01/{c}' in hub1
+    ids=re.findall(' id="([^"]+)"',body)
+    assert len(ids)==len(set(ids)), f'Duplicate HTML IDs in {c}'
+assert 'id="l1-flow"' in (root/'lessons/01/01-problem-framing.html').read_text()
+assert 'id="m1-discovery"' in (root/'lessons/01/02-discovery-interview.html').read_text()
+assert 'data-m1-decision data-correct=' in (root/'lessons/01/03-choosing-solutions.html').read_text()
+assert 'id="l1-system"' in (root/'lessons/01/04-solution-architecture.html').read_text()
+assert 'id="volume"' in (root/'lessons/01/05-business-value.html').read_text()
+assert 'id="l1-pilot"' in (root/'lessons/01/06-pilot-and-failures.html').read_text()
+assert (root/'lessons/01/07-foundation-quiz.html').read_text().count('class="question"')==6
+assert (root/'lessons/01/08-advanced-quiz.html').read_text().count('class="m1-q"')==8
+memo=(root/'lessons/01/09-architecture-review.html').read_text()
+assert memo.count('data-m1-field=')==6 and 'id="m1-export"' in memo
+for asset in ('lesson1-mastery.js','lesson1-mastery.css','lesson1-course.js','lesson1-course.css'):
+    assert (root/'assets'/asset).is_file(), f'Missing Lesson 1 asset {asset}'
 
 # Lesson 2: concise eight-chapter guided learning path, instead of one long page.
 hub=(root/'lessons/01-02.html').read_text(encoding='utf-8')
@@ -101,4 +119,4 @@ for lesson in range(3,7):
     assert '01-0'+str(lesson-1)+'.html' in text
     if lesson < 6: assert f'01-0{lesson+1}.html' in text
 assert '[data-d1-replay]' in (root/'assets/domain1.js').read_text(encoding='utf-8')
-print('PASS: 38-lesson syllabus; 6 published Domain 1 lessons; links, interactions, and 44 practice questions')
+print('PASS: 38-lesson syllabus; 6 published Domain 1 lessons; modular Lessons 1-2, preserved source, interactions, and 44 pathway practice questions')
