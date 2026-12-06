@@ -1,0 +1,148 @@
+/* Claude Architect Academy — Learning Product Visual System 2026
+   Bright, modern, accessible; no proprietary brand/logo assets.
+   Applied after legacy styles so content and interactions remain compatible. */
+:root{
+ --ink:#1e2845;--muted:#5d6781;--subtle:#7e87a3;--line:#e5e9f5;
+ --paper:#f8faff;--white:#fff;--accent:#355cf5;--dark:#1b2550;
+ --accent-soft:#edf1ff;--sand:#fff8ec;--sand-line:#f4e2c3;
+ --shadow:0 12px 35px rgba(35,51,109,.07);
+ --blue:#355cf5;--violet:#8060e9;--cyan:#22b8dd;--amber:#f8aa3d;
+ --radius-xl:20px;
+ color-scheme:light;
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 4% 10%,rgba(78,116,255,.075),transparent 35%),radial-gradient(ellipse at 100% 38%,rgba(163,121,249,.065),transparent 35%),#f8faff;color:#202a48;letter-spacing:-.005em}
+a{color:#355cf5;text-underline-offset:3px}
+a:hover{color:#6d4be5}
+::selection{background:#dfe7ff;color:#1f3178}
+:focus-visible{outline:3px solid #a6b8ff;outline-offset:3px}
+.topbar{
+ background:rgba(255,255,255,.96);color:#26365b;
+ border-bottom:1px solid #e7eafd;box-shadow:0 3px 21px rgba(43,67,143,.04);
+ padding-inline:max(22px,calc((100vw - 1360px)/2));
+}
+.brand{color:#253258;font-weight:830;letter-spacing:-.03em}
+.brand:hover,.toplinks a:hover{color:#365df5}
+.brand small{color:#6876a3}
+.brandmark{background:linear-gradient(140deg,#355cf5,#9165e8)!important;color:white;box-shadow:0 8px 18px rgba(77,93,223,.25);border-radius:12px}
+.toplinks a{color:#435173;font-weight:700}
+.footer{background:transparent!important;color:#7c84a1;border-top:1px solid #e4e8f4}
+.l2-shell{max-width:1100px}
+.l2-top a{color:#425ee8}
+.l2-status{color:#5369e9;font-size:11px;letter-spacing:.09em}
+.l2-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(120deg,#fff 10%,#eff3ff 56%,#f6efff 100%);
+ color:#212950;border:1px solid #e1e5fa;
+ box-shadow:0 24px 54px rgba(55,73,151,.095);border-radius:24px;
+ padding:38px 43px;
+}
+.l2-hero:before{content:"";position:absolute;inset:0 0 auto;height:5px;
+ background:linear-gradient(90deg,#3c6afc 0%,#7d5fee 37%,#ffb34b 70%,#37b8db 100%);z-index:-1}
+.l2-hero:after{content:"";position:absolute;width:260px;height:260px;right:-100px;top:-120px;border-radius:55px;
+ background:linear-gradient(140deg,rgba(84,112,244,.15),rgba(171,105,235,.12));
+ transform:rotate(28deg);z-index:-1}
+.l2-hero h1{color:#202c52;letter-spacing:-.05em;font-weight:830;max-width:780px}
+.l2-hero p{color:#596480!important;max-width:740px}
+.l2-kicker{color:#4c5fe6}
+.l2-progress-card,.l2-content,.l2-panel,.l2-tile{
+ background:#fff;border:1px solid #e2e7f4;
+ box-shadow:0 5px 22px rgba(40,54,123,.035);
+ border-radius:18px;
+}
+.l2-content{padding:27px 31px}
+.l2-content h2{color:#212b50;letter-spacing:-.035em;font-weight:810}
+.l2-content h3,.l2-panel h3{color:#26365d}
+.l2-content p,.l2-content li,.l2-panel p{color:#4e5a73}
+.l2-progress-card{padding:20px 22px}
+.l2-progress-head strong{color:#233259}
+.l2-progress-track{background:#e9edfb;border-radius:99px}
+.l2-progress-track i{background:linear-gradient(90deg,#3675f9,#8668f0,#30b4e2);box-shadow:0 1px 8px #8f91f554}
+.l2-chapter-nav a{border-color:#dbe3f8;color:#526080;background:#fff}
+.l2-chapter-nav a:hover{background:#f3f6ff;border-color:#9bb0ff}
+.l2-chapter-nav a[aria-current=page]{background:#ebefff;border:1px solid #9ab0ff;color:#334ad8;box-shadow:0 3px 8px #4261ff12}
+.l2-chapter-nav a .l2-done{color:#5e5bea}
+.l2-tile{
+ position:relative;min-height:156px;transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.l2-tile:before{content:"";position:absolute;left:18px;top:0;width:45px;height:3px;background:#4574f5;border-radius:0 0 5px 5px}
+.l2-tile:nth-child(3n+2):before{background:#8b66ed}
+.l2-tile:nth-child(3n):before{background:#ffac49}
+.l2-tile:hover{transform:translateY(-3px);border-color:#adbbfa;box-shadow:0 15px 31px rgba(61,75,154,.10)}
+.l2-tile.done{background:#f8f9ff;border-color:#b9c4fb}
+.l2-tile .l2-n{color:#5464d5;font-size:11px;letter-spacing:.075em}
+.l2-tile h3{color:#22315a;font-size:17px;letter-spacing:-.025em}
+.l2-tile p{color:#64708c}
+.l2-tile .l2-state{color:#5b5ddc}
+.l2-btn,.btn{
+ background:linear-gradient(110deg,#365ef6,#644fe9)!important;
+ color:#fff!important;border:1px solid transparent!important;
+ box-shadow:0 6px 15px rgba(61,85,221,.18);font-weight:750;
+ border-radius:10px;transition:box-shadow .15s,transform .15s,background .15s;
+}
+.l2-btn:hover,.btn:hover{background:linear-gradient(110deg,#274cdb,#563dde)!important;transform:translateY(-1px);box-shadow:0 10px 20px rgba(61,85,221,.22)}
+.l2-btn.secondary,.btn.secondary{background:#fff!important;color:#4659c8!important;border:1px solid #c9d4fa!important;box-shadow:none}
+.l2-btn.secondary:hover,.btn.secondary:hover{background:#f3f5ff!important;color:#3b4acd!important}
+.l2-btn:disabled,.btn:disabled{opacity:.5;box-shadow:none;cursor:not-allowed}
+.l2-callout,.l1-upfront,.m1-insight{background:#f1f4ff;border-color:#ccd8ff;color:#344873}
+.l2-callout.warning,.l1-upfront.warn{background:#fff8ee;border-color:#f4dfb5}
+.l2-flow b,.l1-small-grid>div{background:#f3f6ff;border-color:#dce4fc}
+.l2-flow em{color:#7664e1}
+.l2-data th,.l1-table th{background:#eff3ff;color:#304477}
+.l2-data td,.l2-data th,.l1-table td,.l1-table th{border-color:#e2e6f3}
+.l2-code,.m2-code,.d1-code{background:#20264c;color:#e6edff}
+.l2-select,.l2-adr textarea,.m1-lab textarea{border-color:#c9d3ef;color:#27345e}
+.l2-select:focus-visible,.l2-adr textarea:focus-visible{outline:3px solid #b8c6ff}
+.l2-feedback,.l1-detail,.m2-detail{background:#f2f4ff;border-color:#d3dcff;color:#36466d}
+.l1-detail strong,.m2-detail strong{color:#364ad2}
+.l2-source-note{background:#fff;border-color:#e4e8f4;color:#69758d}
+.l1-diagram{background:linear-gradient(132deg,#222a5a,#333276 60%,#423b82);color:#f3f3ff;border:1px solid #5b60a1}
+.l1-diagram .l1-stage{background:#343f78;color:#f6f7ff;border-color:#7686d6}
+.l1-diagram .l1-stage.active{background:linear-gradient(130deg,#5e7dfa,#866af0);border-color:#e1e3ff}
+.l1-diagram .l1-stage.passed{background:#45549a;border-color:#adbbf9}
+.l1-diagram .l1-helper{color:#cdd5ff}
+.l1-stage{background:#edf2ff;color:#334d99;border-color:#b9c8ee}
+.l1-stage.active{background:#4a62e7;border-color:#4a62e7;box-shadow:0 9px 20px #4c64e73e}
+.l1-stage.passed{background:#e3e9ff;border-color:#8298ef}
+.l1-stage:hover{border-color:#587af7}
+.l1-result{background:#f0f4ff;border-color:#c5d4fb}
+.l1-result strong{color:#3a4fd7}
+.l1-quiz .question,.l1-quiz .m1-q{background:#fff;border-color:#e1e7f4}
+.m1-hero{background:linear-gradient(140deg,#eff3ff,#faf7ff);border-color:#d9dffa}
+.m1-lab{background:#f8f9ff;border-color:#dce1f5}
+.m1-choice{border-color:#c9d4f2;color:#364c8e}
+.m1-choice[aria-pressed=true]{background:#e8edff;border-color:#5771ee}
+.m1-progress i,.m1-flag{background:#506bee}
+.m1-reveal{background:#f2f4ff;border-color:#dbe2ff}
+.m1-reveal strong{color:#394bd2}
+.m1-buttons button{background:#405ef0;color:#fff;border-color:#405ef0}
+.m1-buttons button.secondary{background:#fff;color:#4c60d8;border-color:#b7c4f7}
+.m1-rubric label,.m1-q{border-color:#e1e6f4;background:#fff}
+.m2-visual{background:#212b54;border-color:#4755a0}
+.m2-visual .node rect{fill:#2b3766;stroke:#7788bc}
+.m2-visual .node.active rect{fill:#4751a1;stroke:#acb6ff}
+.m2-visual .wire.active{stroke:#aaafff}
+.m2-waterfall{background:#222b58}
+.m2-waterfall-track{background:#3b4678}
+.m2-waterfall-track b{background:#8a9cf6}
+.m2-latency-metric strong{color:#485bd8}
+.course-hero{background:linear-gradient(125deg,#1f337e,#5644af 82%)!important;border-radius:24px;box-shadow:0 25px 60px rgba(50,63,130,.18)}
+.course-stat{background:#ffffff1b;border:1px solid #ffffff3d}
+.domain,.card{border-color:#e2e7f4;box-shadow:0 7px 30px rgba(42,56,125,.04);border-radius:18px}
+.domain-head{background:#f6f7ff}
+.lesson-link:hover{background:#f3f5ff}
+.lesson-link .index{color:#5164e9}
+.tag{border-radius:99px}
+.sidebar{background:#fff;border:1px solid #e2e7f4;border-radius:16px}
+.sidebar a.active{background:#edf1ff;color:#3c58e5}
+.rail{color:#596583}
+.result strong,.metric strong{color:#4d59d9}
+input[type=range],input[type=checkbox],input[type=radio]{accent-color:#526af0}
+@media(max-width:760px){
+ .l2-hero{padding:28px 22px}.l2-hero:after{width:170px;height:170px;right:-95px}
+ .topbar{padding-inline:14px}
+ .l2-content{padding:20px 18px}
+ .l2-tile{min-height:130px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media print{body{background:#fff}.l2-hero,.course-hero{background:white!important;color:#20305a!important;border:1px solid #dce3f4;box-shadow:none}.l2-hero p{color:#46536e!important}}
