@@ -39,3 +39,24 @@ This page captures **curated, original study takeaways** from interactive CCAR-P
 **Architecture rule:** *Diagnose and measure the underlying business bottleneck before prescribing Claude or infrastructure.*
 
 **Exam alignment:** CCAR-P v1.0, Domain 1, Objective 1 — translating business problems into Claude-based AI solutions; this is an original study example, not a live exam question.
+
+## Q3 — Should Claude independently approve flagged financial trades?
+
+**Scenario:** A financial institution wants Claude to interpret complex trading rules and automatically approve every flagged trade, including trades with potential regulatory or financial consequences.
+
+**Recommended initial architecture:** Claude produces **evidence-grounded policy interpretations and recommendations**. Separate deterministic validation and an authorized human or governed approval workflow controls any consequential trade approval and execution. AI output alone does not grant approval authority.
+
+**Why the alternatives are weaker:**
+- **A comprehensive prompt** influences model behavior but does not enforce business authorization or eliminate model errors.
+- **A more capable model** may improve reasoning quality but does not replace independently enforced authorization, auditability, or compliance safeguards.
+- **Removing required approvals** undermines governance and may create regulatory and financial exposure.
+
+### Harder extension — stale governing policy
+
+An AI investigation of a fictional $25 million flagged trade recommends approval with high confidence, but the policy was revised yesterday while the retrieval index still contains the older version.
+
+**Design response:** Verify the governing policy version and provenance before relying on the model recommendation. If freshness cannot be established, stop automated progression, flag the evidence gap, and escalate to authorized reviewers. Model confidence is not proof of document currency or permission to execute.
+
+**Design invariant:** *Intelligence is not authority*. Sensitive operations require enforceable authorization outside the model; unknown or conflicting policy status should fail safely.
+
+**Exam alignment:** Domain 1, Objective 1 (problem-to-solution mapping); related deeper treatment in Domain 3 (authentication/authorization) and Domain 5 (human-in-the-loop validation). This is original study material, not a live certification question.
