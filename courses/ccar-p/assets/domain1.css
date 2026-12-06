@@ -1,0 +1,58 @@
+/* Domain 1 learning lab — complements the existing Claude Architect Academy theme. */
+.d1-kicker{letter-spacing:.13em;text-transform:uppercase;color:#96e6d0;font-size:11px;font-weight:800}
+.d1-objective{display:inline-flex;border:1px solid #b4ddd0;border-radius:999px;padding:4px 12px;background:#eaf7f1;color:#086956;font-size:12px;font-weight:700}
+.d1-summary{font-size:16px!important;line-height:1.8}
+.d1-strip{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.d1-strip span{font-size:12px;color:#0c5f54;border:1px solid #bfe4d6;background:#effaf5;border-radius:999px;padding:5px 11px}
+.d1-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.d1-tile{background:#f8faf9;border:1px solid #d8e4df;border-radius:13px;padding:18px}
+.d1-tile h4{margin:0 0 6px!important}
+.d1-tile p{margin:0!important}
+.d1-kv{display:grid;grid-template-columns:135px minmax(0,1fr);border-top:1px solid var(--line);padding:12px 0;gap:14px;font-size:13px}
+.d1-kv strong{color:#0b6b5f}
+.d1-route{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin:20px 0}
+.d1-route>span{padding:12px 15px;border:1px solid #bde3d5;background:#e9f5f0;border-radius:12px;font-size:12px;font-weight:750}
+.d1-route>i{font-style:normal;align-self:center;color:#0e806d}
+.d1-code{white-space:pre-wrap;overflow:auto;background:#112d31;color:#d0f3e8;border-radius:13px;padding:16px;line-height:1.55;font-size:12px}
+.d1-question{background:#fbfcfc;border:1px solid #dce8e2;padding:17px;border-radius:13px;margin:17px 0}
+.d1-question h3{margin:0 0 12px;font-size:15px}
+.d1-question label{display:flex;gap:10px;padding:9px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.5}
+.d1-question label:hover{background:#eaf6f0}
+.d1-question input[type=radio]{margin-top:4px;accent-color:#087d72;flex-shrink:0}
+.d1-explain{display:none;border-top:1px solid #dce8e2;padding:12px 2px 0;margin-top:10px;font-size:13px;color:#1a4c43}
+.d1-question.d1-graded .d1-explain{display:block}
+.d1-question.d1-good{border-color:#62b49c}
+.d1-question.d1-bad{border-color:#e4b981}
+.d1-quiz-score{font-weight:750;padding:14px;border-radius:12px;background:#eaf6ef;color:#075d4e;margin:12px 0}
+.d1-interactive{border:1px solid #b8dacf;background:linear-gradient(160deg,#f1faf5,#fff);border-radius:15px;padding:22px;margin:18px 0}
+.d1-interactive h3{margin:0 0 7px}
+.d1-interactive label{display:block;font-weight:700;font-size:12px;margin-top:10px}
+.d1-interactive select,.d1-interactive input[type=number],.d1-interactive textarea,.d1-lab textarea{width:100%;font:inherit;font-size:13px;border:1px solid #c4d6d0;border-radius:9px;padding:11px 12px;background:#fff;color:#173e3a;margin:5px 0 12px}
+.d1-interactive input[type=range]{width:100%;accent-color:#087d72}
+.d1-feedback{background:#e7f3ee;border:1px solid #cce6da;border-radius:10px;padding:13px;font-size:13px;line-height:1.6;margin-top:13px}
+.d1-feedback:empty{display:none}
+.d1-lab{border-top:1px solid var(--line);padding-top:12px}
+.d1-lab label{font-size:13px;font-weight:800;display:block;margin:15px 0 4px}
+.d1-lab textarea{min-height:82px;resize:vertical;line-height:1.5}
+.d1-branch{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.d1-branch button{font:inherit;font-weight:700;font-size:12px;background:#fff;border:1px solid #9fd2bf;border-radius:10px;padding:10px 13px;color:#115d51;cursor:pointer}
+.d1-branch button:hover,.d1-branch button[aria-pressed=true]{background:#087d72;color:#fff}
+.d1-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+.d1-metrics>div{padding:16px;border:1px solid #d2e4dc;border-radius:12px;background:white}
+.d1-metrics b{display:block;font-size:23px;color:#0e665a;line-height:1.2}
+.d1-metrics span{font-size:11px;color:#536966}
+.d1-checks{display:grid;gap:8px;margin:14px 0}
+.d1-checks label{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.d1-checks input{margin-top:5px;accent-color:#087d72}
+.d1-card{background:#eff7f3;padding:15px;border-radius:12px;border:1px solid #d1e7dc;margin:13px 0}
+.d1-card[hidden]{display:none}
+.d1-mini{font-size:12px;color:#5d7370}
+.d1-footer-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.d1-notice{font-size:12px;padding:12px;background:#fff7e7;border:1px solid #f0d9ab;border-radius:9px}
+details.d1-reveal{border:1px solid #d9e7e1;border-radius:11px;padding:13px 17px;margin:10px 0;background:#fcfefd}
+details.d1-reveal summary{font-size:13px;font-weight:800;cursor:pointer;color:#146d5f}
+details.d1-reveal p{margin-bottom:0}
+.d1-legend{font-size:12px;color:#6a7f79}
+.d1-nav-mobile{display:none}
+@media(max-width:800px){.d1-stack,.d1-metrics{grid-template-columns:1fr}.d1-kv{grid-template-columns:1fr;gap:3px}.d1-nav-mobile{display:block}.d1-interactive{padding:17px}.d1-route>span{flex:1}.d1-route>i{display:none}}
+@media print{.d1-interactive .btn,.d1-branch,.d1-footer-nav .btn{display:none!important}.d1-question,.d1-interactive{break-inside:avoid}}
