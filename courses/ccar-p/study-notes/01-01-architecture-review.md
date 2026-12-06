@@ -79,3 +79,22 @@ An AI investigation of a fictional $25 million flagged trade recommends approval
 **Architecture principle:** *Optimize measurable business outcomes, not model metrics in isolation.*
 
 **Blueprint alignment:** Domain 1 (business-value-aligned design), with deeper coverage in Domain 4 (evaluation, testing, optimization). Original study material, not official exam content.
+
+## Q5 — Combine exact tax calculations and language-based policy interpretation
+
+**Scenario:** A financial institution needs exact tax amounts using approved formulas, as well as plain-language explanations of complex tax-policy exceptions.
+
+**Recommended approach:** Keep tax tables, formulas, rounding, jurisdiction selection, and the authoritative numeric result in deterministic, tested software. Use Claude to interpret applicable authorized policy text, summarize exceptions, and explain the calculation's basis with verifiable references. The app must not let an LLM-generated explanation silently change calculated amounts or approve exceptions.
+
+**Why not alternatives?**
+- **LLM-only numerical processing:** Model-generated arithmetic and inferred rules are not a suitable authoritative source for exact, regulated calculations.
+- **Replace an existing rules engine:** Discards explicit, testable business logic without demonstrated benefit.
+- **Multi-agent processing for all requests:** Adds cost, coordination, and more failure paths when most calculations need neither agent autonomy nor multiple model roles.
+
+**More difficult architecture scenario (fictional):** A validated tax engine calculates **$12,450**, using jurisdiction A's rules effective this year. Claude retrieves a document claiming that a cross-border exception makes the tax **$0**, but that document's effective date or authority is unverified. The model produces a fluent explanation suggesting a full waiver.
+
+**Design defense:** The application must preserve the $12,450 authoritative calculation, flag the proposed exception as unverified, validate jurisdiction/effective dates/source authority, and route genuinely discretionary or high-impact exceptions through authorized review before changing any tax outcome. The model may explain the uncertainty; it must not overwrite the engine's output. Independent controls should also ensure the tax engine and explanation reference the same verified facts.
+
+**Architecture principle:** *Use probabilistic models to interpret and explain; use deterministic and authorized systems to calculate, validate, and approve.*
+
+**Exam alignment:** Domain 1, Objective 1—translate business problems into Claude-based solutions. Related deep dives include Domain 3 integration/authorization and Domain 5 risk/governance. Original educational material, not official exam-bank content.
