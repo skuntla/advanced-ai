@@ -4,6 +4,12 @@ A **dependency-free, portable static course site** designed to collect original 
 
 This is **independent educational material**. It is not an Anthropic-endorsed course, a copy of private partner materials, or an official practice exam.
 
+## Domain 1 quality upgrade — one lesson at a time
+
+- **Lesson 1: Architect Mastery v2** is published and preserves the entire foundational chapter, six original questions, original business-value calculator, architecture worksheet, and curated previous learning notes. A new detailed casebook extends it with six synthetic discovery branches, four architecture decisions, a complete reference ADR, a risk-tiered pilot and failure-injection playbook, an exportable learner ADR, a six-item review rubric, and eight advanced questions (14 total in Lesson 1).
+- The new interactive Lesson 1 extension uses `assets/lesson1-mastery.js` and `assets/lesson1-mastery.css`. It is fully static, uses browser-local storage, and never sends drafts or scores to GitHub.
+- Lessons 2–6 remain at their existing first published versions and will be upgraded sequentially; this change does not imply that all Domain 1 lessons have reached the mastery standard.
+
 ## Current state
 
 - **All six Domain 1 lessons published**: [Start the complete Solution Design & Architecture pathway](index.html#domain-1), with a full lesson page for each of the six official blueprint objectives.
