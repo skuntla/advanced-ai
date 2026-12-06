@@ -50,7 +50,6 @@ for c in lesson1chapters:
     assert body.count('data-teach-step=')==4, f'Missing staged visual explanation in {c}'
     assert 'data-teach-narration' in body and 'data-teach-listen' in body
     assert 'data-teach-answer' in body and 'data-teach-cues' in body
-    assert 'data-teach-listen-all' in body, f'Guided narration option missing: {path}'
     assert '../../assets/lesson1-teach-content.js' in body
     assert '../../assets/lesson1-teacher.js' in body
     assert '../../assets/academy-polish.css' in body
@@ -112,6 +111,7 @@ for path in chapter_files:
     assert 'id="l2-guided"' in body and 'id="l2-interview"' in body
     assert 'id="l2-teach-back"' in body, f'Teach-back missing: {path}'
     assert 'data-l2-teach-progress' in body and 'data-l2-interview-progress' in body
+    assert 'data-teach-listen-all' in body, f'Guided narration option missing: {path}'
     assert body.count('data-teach-step=')==4, f'Four guided steps expected: {path}'
     assert body.count('data-l2-diagram-node=')==4, f'Animated diagram node count: {path}'
     for control in ('data-teach-listen','data-teach-speed','data-teach-narration',
