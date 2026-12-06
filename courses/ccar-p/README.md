@@ -4,6 +4,13 @@ A **dependency-free, portable static course site** designed to collect original 
 
 This is **independent educational material**. It is not an Anthropic-endorsed course, a copy of private partner materials, or an official practice exam.
 
+## Visual-first teaching standard and design language
+
+- **Lesson 1 — Learn → See → Explore → Explain:** Every chapter now opens with a four-stage, learner-controlled visual walkthrough, an optional browser text-to-speech explanation with selectable speed, full written transcript, clear takeaways, and an explicit question to test understanding. A **teach-back** prompt asks learners to explain the idea in their own words and compare against both everyday and architect-level examples. A transparent, learner-controlled three-criterion rubric supports self-review; it is **not automatic AI grading**.
+- **Two independent progress indicators:** one for chapters marked studied and another for explanations a learner has written and self-reviewed. Both persist locally in the same browser. The latter is not certification or verified mastery.
+- **Premium visual system:** bright editorial white surfaces, blue/violet accents, subtle multicolor highlights, strong typography, improved focus states, and reduced-motion support. The style is inspired by contemporary high-quality learning products but uses no Google logos or proprietary branding. `assets/academy-polish.css` is applied across the catalog and lesson pages.
+- **Teaching files:** `assets/lesson1-teach-content.js`, `assets/lesson1-teacher.js`, and `assets/lesson1-teacher.css`. Optional narration uses the local browser voice; no pre-recorded audio, microphone access, API key, or audio upload is required. Availability/voice quality depends on browser and device.
+
 ## Domain 1 quality upgrade — one lesson at a time
 
 - **Lesson 1: Architect Mastery v2** now has a concise landing dashboard plus **nine short linked chapters** covering problem framing, discovery, architecture selection, trust boundaries, business value, pilot design, two separate original practice assessments (6 + 8 questions), and an exportable architect decision record. The complete prior long-form page—with foundational content, worked examples, six reviewed Q&As, simulations and worksheet—is preserved at `lessons/01/foundation-reference.html` and linked from the dashboard.
@@ -15,7 +22,7 @@ This is **independent educational material**. It is not an Anthropic-endorsed co
 - **All six Domain 1 lessons published**: [Start the complete Solution Design & Architecture pathway](index.html#domain-1), with a full lesson page for each of the six official blueprint objectives.
 - All **38 lesson slots** mapped to seven domains in [`content/course-outline.json`](content/course-outline.json). Domain 1's six lessons are **published**, and the remaining 32 slots in Domains 2–7 are **planned**, not yet authored.
 - Lesson 1 retains its complete foundational course and has 14 original practice questions. Lesson 2 is now modular with ten new advanced practice questions; its five original foundation questions are preserved in the archived reference page. Lessons 3–6 currently have five questions each. The main learning pathways contain 44 original questions across Domain 1 (14 + 10 + 20). All new lesson responses are browser-local and not synchronized across devices.
-- No authentication, network requests, data collection, subscription, or external runtime dependencies. The interactive state is only stored in the browser's `localStorage`.
+- No authentication, application network requests, data collection, subscription, or external runtime dependencies for the static teaching interactions. The interactive state is only stored in the browser's `localStorage`.
 
 ## Preview
 
