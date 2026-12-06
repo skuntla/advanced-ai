@@ -1,0 +1,37 @@
+/* Lesson 1 modular diagrams; common professional chapter layout from lesson2-course.css. */
+.l1-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.l1-stage{font:inherit;font-size:12px;font-weight:770;min-height:76px;border:1.5px solid #7daea4;border-radius:12px;background:#f1faf5;color:#18574a;text-align:center;cursor:pointer;padding:12px 8px;line-height:1.35;transition:background .22s,border-color .22s,transform .2s}
+.l1-stage.active{background:#096956;color:#fff;border-color:#0a816c;transform:translateY(-3px);box-shadow:0 5px 15px #116f5e2a}
+.l1-stage.passed{background:#d5efe3;border-color:#54a68a}
+.l1-stage:hover{border-color:#07846b}
+.l1-stage:focus-visible{outline:3px solid #75ddba;outline-offset:3px}
+.l1-diagram{background:linear-gradient(145deg,#0b3038,#1a544c);border-radius:16px;padding:20px;margin:16px 0;color:#edf9f5;overflow:auto}
+.l1-diagram .l1-flow{margin:0}
+.l1-diagram .l1-stage{background:#194c4c;border-color:#709f93;color:#e7fff7}
+.l1-diagram .l1-stage.active{background:#0c876e;border-color:#a3f7d4}
+.l1-diagram .l1-stage.passed{background:#215e4c;border-color:#5fc5a2}
+.l1-diagram .l1-helper{font-size:11px;color:#b9e6d7;margin-bottom:13px}
+.l1-detail{background:#edf9f2;border:1px solid #b9dfce;border-radius:12px;padding:17px;min-height:104px;line-height:1.6;font-size:13px;margin:12px 0}
+.l1-detail strong{display:block;font-size:15px;color:#075b4b;margin-bottom:6px}
+.l1-detail p{margin:0!important}
+.l1-chip{display:inline-block;background:#e5f7ed;border:1px solid #bfe2d3;color:#0a705e;border-radius:99px;padding:4px 10px;font-weight:770;font-size:11px;margin:4px 4px 4px 0}
+.l1-note{font-size:12px;color:#65776f}
+.l1-small-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}
+.l1-small-grid>div{background:#f5fbf7;border:1px solid #d3e8dd;border-radius:12px;padding:16px}
+.l1-small-grid h3{margin:0 0 8px;font-size:15px}
+.l1-small-grid p{margin:0!important}
+.l1-upfront{border-left:4px solid #0e8f71;background:#ecf8f2;border-radius:0 12px 12px 0;padding:14px;font-size:13px;margin:15px 0}
+.l1-upfront.warn{border-color:#d59d54;background:#fff7ea}
+.l1-result{margin:10px 0;border:1px solid #bfdfd0;background:#f0f9f3;border-radius:12px;padding:15px;font-size:13px;line-height:1.6}
+.l1-result strong{display:block;font-size:14px;margin-bottom:5px;color:#0b5c4b}
+.l1-result p{margin:0!important}
+.l1-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;margin:16px 0}
+.l1-table td,.l1-table th{padding:10px;border:1px solid #d9e8df;text-align:left;vertical-align:top}
+.l1-table th{background:#eaf6ef}
+.l1-quiz .question,.l1-quiz .m1-q{margin:14px 0;padding:16px;background:#fbfdfb;border:1px solid #d9e5df;border-radius:12px}
+.l1-quiz .option{display:flex;gap:8px;align-items:flex-start;margin:8px 0;line-height:1.5}
+.l1-quiz .option input,.l1-quiz .m1-q input{margin-top:3px}
+.l1-quiz h3{font-size:15px;line-height:1.5}
+.l1-quiz .answer.visible{display:block!important}
+@media(max-width:720px){.l1-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.l1-small-grid{grid-template-columns:1fr}.l1-stage{min-height:65px}}
+@media(prefers-reduced-motion:reduce){.l1-stage{transition:none!important;transform:none!important}}
