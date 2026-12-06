@@ -11,6 +11,12 @@ This is **independent educational material**. It is not an Anthropic-endorsed co
 - **Premium visual system:** bright editorial white surfaces, blue/violet accents, subtle multicolor highlights, strong typography, improved focus states, and reduced-motion support. The style is inspired by contemporary high-quality learning products but uses no Google logos or proprietary branding. `assets/academy-polish.css` is applied across the catalog and lesson pages.
 - **Teaching files:** `assets/lesson1-teach-content.js`, `assets/lesson1-teacher.js`, and `assets/lesson1-teacher.css`. Optional narration uses the local browser voice; no pre-recorded audio, microphone access, API key, or audio upload is required. Availability/voice quality depends on browser and device.
 
+## Lesson 1 / Topic 1 — Simplified teaching pilot
+
+Only **Topic 1: Start with the business problem** is being redesigned first. Its learner-facing page, `lessons/01/01-problem-framing.html`, now teaches five progressive concepts with detailed prose, one optional thinking question and immediate revealable simple/interview-ready explanations per step. Only one step is visible at a time. There is a single Next action, an unobtrusive Previous action, optional browser narration, and automatic local progress/response persistence. Learners are never required to write, reveal, or pass a quiz to continue. Finishing Topic 1 updates the existing chapter-completion key and proceeds to Topic 2. The complete older lesson remains accessible at `lessons/01/foundation-reference.html`.
+
+This is a **pilot** to review the teaching experience before changing the eight other Lesson 1 chapters or Lesson 2. Assets: `assets/lesson1-topic1-simple.css` and `assets/lesson1-topic1-simple.js`. The previous visual/interview chapter UI and course styling have not been removed from the other chapters. Progress means content visited, not a graded mastery claim.
+
 ## Domain 1 quality upgrade — one lesson at a time
 
 - **Lesson 1: Architect Mastery v2** now has a concise landing dashboard plus **nine short linked chapters** covering problem framing, discovery, architecture selection, trust boundaries, business value, pilot design, two separate original practice assessments (6 + 8 questions), and an exportable architect decision record. The complete prior long-form page—with foundational content, worked examples, six reviewed Q&As, simulations and worksheet—is preserved at `lessons/01/foundation-reference.html` and linked from the dashboard.
