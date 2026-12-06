@@ -1,0 +1,42 @@
+/* Lesson 2 — guided architecture diagrams, optional audio and interview simulator.
+ * Extends lesson1-teacher.css and the academy blue/violet design language. */
+.l2-architecture-studio{background:#fff;border:1px solid #dfe5fa;border-radius:19px;padding:22px;margin:16px 0;box-shadow:0 10px 27px rgba(54,63,136,.045)}
+.l2-architecture-studio h3{margin:0 0 8px;color:#26345a;font-size:16px}
+.l2-architecture-studio p{font-size:13px;line-height:1.65;color:#5d6886}
+.l2-diagram{padding:12px;background:linear-gradient(135deg,#202c64,#51429e);border-radius:16px;overflow-x:auto;position:relative}
+.l2-diagram svg{min-width:590px;width:100%;display:block}
+.l2-diagram .node rect{fill:#354479;stroke:#7c8ec4;stroke-width:1.3;transition:fill .35s,stroke .35s,stroke-width .35s}
+.l2-diagram .node text{fill:#e8edff;font-size:11px;font-family:system-ui,-apple-system,sans-serif;text-anchor:middle;font-weight:800}
+.l2-diagram .node .caption{fill:#c1c9e9;font-size:9.5px;font-weight:600}
+.l2-diagram .node.active rect{stroke:#a9c6ff;stroke-width:3;fill:#4669c7;filter:drop-shadow(0 0 4px rgba(168,193,255,.5))}
+.l2-diagram .node.passed rect{stroke:#8fc6e9;fill:#3b5798}
+.l2-diagram .wire{stroke:#8498cb;stroke-width:2.7;fill:none;stroke-dasharray:7 8;transition:stroke .25s}
+.l2-diagram .wire.active{stroke:#ffe0a8;stroke-width:3.8;animation:l2wire 1.1s linear infinite}
+.l2-diagram .wire.passed{stroke:#a0b8ff;stroke-dasharray:none}
+.l2-diagram .legend{fill:#ced9fb;font-size:11px;font-family:system-ui,-apple-system,sans-serif}
+.l2-diagram .boundary-label{fill:#fbdca5;font-size:10px;font-weight:850;text-anchor:middle}
+.l2-diagram .boundary{fill:rgba(253,212,156,.08);stroke:rgba(255,216,158,.7);stroke-width:1.4;stroke-dasharray:3 4}
+.l2-diagram-summary{background:#f0f3ff;border:1px solid #dce4ff;border-radius:10px;padding:12px;margin:11px 0 0;color:#495d9f;font-weight:750;font-size:12px}
+@keyframes l2wire{to{stroke-dashoffset:-30}}
+.l2-interview{border:1px solid #dbe2fb;background:linear-gradient(125deg,#fff,#f7f7ff);border-radius:20px;box-shadow:0 12px 33px rgba(49,63,127,.05);padding:25px 29px;margin:20px 0}
+.l2-interview-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.l2-interview .eyebrow{font-size:11px;font-weight:850;letter-spacing:.12em;color:#5666d4;text-transform:uppercase}
+.l2-interview h2{color:#293457;font-size:22px;margin:6px 0 9px}
+.l2-interview .mock-clock{border:1px solid #b6c5f4;background:#eaf0ff;color:#3a4eb4;font-size:18px;min-width:94px;text-align:center;border-radius:13px;padding:10px;font-variant-numeric:tabular-nums;font-weight:850}
+.l2-interview .interviewer-prompt{font-size:14px;font-weight:720;line-height:1.65;border-left:4px solid #6179f7;border-radius:0 12px 12px 0;background:#eff3ff;color:#33426f;padding:15px 17px;margin:14px 0}
+.l2-interview .followup{margin:10px 0;background:#fff8ed;border:1px solid #f1d9ad;color:#785528;border-radius:10px;padding:13px;font-size:13px;line-height:1.6}
+.l2-interview textarea{width:100%;min-height:90px;background:#fff;border:1px solid #cad5f2;border-radius:10px;padding:12px;font:inherit;color:#27365a;font-size:13px;line-height:1.65}
+.l2-interview textarea:focus-visible{outline:3px solid #adc0ff}
+.l2-interview .interview-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:13px 0}
+.l2-interview .interview-controls button{font:inherit;cursor:pointer;font-weight:760;font-size:12px;background:#fff;color:#4657b4;border:1px solid #becbf4;border-radius:10px;padding:10px 12px}
+.l2-interview .interview-controls button.primary{background:linear-gradient(120deg,#446bf7,#7b5ce9);color:#fff;border-color:transparent}
+.l2-interview .interview-controls button:hover{box-shadow:0 6px 14px rgba(61,74,162,.13)}
+.l2-interview .review-criteria{display:grid;grid-template-columns:1fr;gap:7px;margin:12px 0}
+.l2-interview .model-response{background:#f3f5ff;border:1px solid #d9e2fd;color:#40507a;font-size:13px;line-height:1.75;border-radius:11px;padding:15px}
+.l2-interview .review-status{font-size:12px;color:#6a7494;line-height:1.55}
+.l2-interview .privacy-notice{font-size:11px;color:#858da6;margin-top:10px}
+.l2-teach-progress-note{color:#5363cc;font-size:12px;font-weight:800;padding-top:7px}
+.l2-master-callout{font-size:13px;padding:14px 16px;background:#f0f3ff;border:1px solid #d6def9;border-radius:11px;color:#344779;margin:15px 0}
+@media(max-width:750px){.l2-interview,.l2-architecture-studio{padding:18px 16px}.l2-interview h2{font-size:19px}.l2-diagram{padding:6px}.l2-interview-head{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.l2-diagram .wire.active{animation:none!important}.l2-diagram .node rect{transition:none}}
+@media print{.l2-diagram{background:#fff}.l2-diagram .node text{fill:#18275c}.l2-interview .interview-controls{display:none}}
