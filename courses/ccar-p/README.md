@@ -8,13 +8,13 @@ This is **independent educational material**. It is not an Anthropic-endorsed co
 
 - **Lesson 1: Architect Mastery v2** is published and preserves the entire foundational chapter, six original questions, original business-value calculator, architecture worksheet, and curated previous learning notes. A new detailed casebook extends it with six synthetic discovery branches, four architecture decisions, a complete reference ADR, a risk-tiered pilot and failure-injection playbook, an exportable learner ADR, a six-item review rubric, and eight advanced questions (14 total in Lesson 1).
 - The new interactive Lesson 1 extension uses `assets/lesson1-mastery.js` and `assets/lesson1-mastery.css`. It is fully static, uses browser-local storage, and never sends drafts or scores to GitHub.
-- Lessons 2–6 remain at their existing first published versions and will be upgraded sequentially; this change does not imply that all Domain 1 lessons have reached the mastery standard.
+- **Lesson 2: Architect Mastery v2** is organized as a short dashboard plus **eight small linked chapters**, not one long page. It adds an animated request journey with fault injection, identity/ACL simulator, context assembly exercise, output-validation sandbox, adjustable latency waterfall, feedback triage, an executable Python reference with 12 fault/permission tests, ten advanced practice questions, a six-field exportable architecture review, and cross-page browser-local progress. Original Lesson 2 source is preserved at `lessons/02/foundation-reference.html`. Lessons 3–6 remain at their original published versions until upgraded sequentially.
 
 ## Current state
 
 - **All six Domain 1 lessons published**: [Start the complete Solution Design & Architecture pathway](index.html#domain-1), with a full lesson page for each of the six official blueprint objectives.
 - All **38 lesson slots** mapped to seven domains in [`content/course-outline.json`](content/course-outline.json). Domain 1's six lessons are **published**, and the remaining 32 slots in Domains 2–7 are **planned**, not yet authored.
-- Lesson 1 retains its full original material and revised Q&A. Lessons 2–6 each add in-depth explanations, diagrams, trade-off tables, a risk analysis, an independent architecture worksheet, one hands-on interactive explorer/trace/decision/calculator, five original certification-style questions with rationale, export, and local progress tracking. Domain 1 includes 31 original quiz questions across its six lessons.
+- Lesson 1 retains its complete foundational course and has 14 original practice questions. Lesson 2 is now modular with ten new advanced practice questions; its five original foundation questions are preserved in the archived reference page. Lessons 3–6 currently have five questions each. The main learning pathways contain 44 original questions across Domain 1 (14 + 10 + 20). All new lesson responses are browser-local and not synchronized across devices.
 - No authentication, network requests, data collection, subscription, or external runtime dependencies. The interactive state is only stored in the browser's `localStorage`.
 
 ## Preview
