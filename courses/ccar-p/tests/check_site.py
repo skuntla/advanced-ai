@@ -39,7 +39,8 @@ for id in ('m1-mastery','m1-discovery-workshop','m1-choice-lab','m1-architecture
            'm1-pilot','m1-failure','m1-memo','m1-advanced-quiz','m1-export',
            'm1-grade','m1-score'):
     assert f'id="{id}"' in mastery, f'Mastery section/control missing: {id}'
-ids=re.findall(r'\\bid="([^"]+)"',mastery)
+ids=re.findall(' id="([^"]+)"',mastery)
+assert len(ids)>=45, 'HTML id extraction unexpectedly empty or incomplete'
 assert len(ids)==len(set(ids)), 'Duplicate HTML ids in Lesson 1'
 assert 'https://platform.claude.com/docs/en/test-and-evaluate/develop-tests' in mastery
 assert len(mastery)>80000, 'Architect mastery content appears truncated'
