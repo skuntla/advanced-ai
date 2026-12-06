@@ -20,15 +20,28 @@ const all=(s,root=document)=>[...root.querySelectorAll(s)];
 const e=id=>document.getElementById(id);
 const state=read();
 const done=()=>chapters.filter(c=>!!state[c.id]).length;
+const teachState=(id)=>{try{return JSON.parse(localStorage.getItem('ccarp-lesson2-teach-v1:'+id)||'{}')||{}}catch{return {}}};
+const selfReviewed=id=>{
+  const t=teachState(id);
+  return (t.answer||'').trim().length>=70 && [0,1,2].every(i=>t.checks?.[i]===true);
+};
+const interviewReviewed=id=>{
+  const t=teachState(id);
+  return !!t.interviewStarted && [0,1,2].every(i=>t.interviewCriteria?.[i]===true);
+};
+const explainedCount=()=>chapters.filter(c=>selfReviewed(c.id)).length;
+const interviewCount=()=>chapters.filter(c=>interviewReviewed(c.id)).length;
 function paint(){
   const count=done(),pct=Math.round(count/chapters.length*100);
   all('[data-l2-progress]').forEach(x=>x.textContent=count+' of '+chapters.length+' chapters studied ('+pct+'%)');
+  all('[data-l2-teach-progress]').forEach(x=>x.textContent=explainedCount()+' of '+chapters.length+' explanations self-reviewed');
+  all('[data-l2-interview-progress]').forEach(x=>x.textContent=interviewCount()+' of '+chapters.length+' interview rehearsals self-reviewed');
   all('[data-l2-bar]').forEach(x=>x.style.width=pct+'%');
   all('[data-l2-chapter]').forEach(a=>{
     const c=a.dataset.l2Chapter,yes=!!state[c];
     a.classList.toggle('done',yes);
     const x=a.querySelector('.l2-state');
-    if(x)x.textContent=yes?'✓ Studied':'Not studied yet';
+    if(x)x.textContent=yes?(selfReviewed(c)?'✓ Studied · explained':'✓ Studied'):selfReviewed(c)?'Explanation self-reviewed':'Not studied yet';
   });
   const mark=e('l2-mark');
   if(mark && chapter){mark.textContent=state[chapter]?'✓ Marked as studied · Undo':'Mark this chapter as studied'}
@@ -54,6 +67,7 @@ mark?.addEventListener('click',()=>{
   paint();
 });
 paint();
+window.addEventListener('l2-teach-updated',paint);
 const guard=e('l2-guard');
 if(guard){
  const actor=guard.querySelector('[name=actor]'),doc=guard.querySelector('[name=doc]'),out=e('l2-guard-result');
