@@ -106,7 +106,8 @@ for path in chapter_files:
     assert '../../assets/lesson2-course.js' in body
     assert '../../assets/lesson2-mastery.js' in body
     assert '../../assets/lesson2-course.css' in body
-    assert '../../assets/lesson2-mastery.css' in body\n    assert '../../assets/academy-polish.css' in body
+    assert '../../assets/lesson2-mastery.css' in body
+    assert '../../assets/academy-polish.css' in body
     assert f'02/{path}' in hub, f'Dashboard missing {path}'
     ids=re.findall(' id="([^"]+)"',body)
     assert len(ids)==len(set(ids)), f'Duplicate IDs in {path}'
