@@ -23,6 +23,7 @@ for asset in ('assets/styles.css','assets/app.js','assets/domain1.css','assets/d
 import re
 hub1=(root/'lessons/01-01.html').read_text(encoding='utf-8')
 assert 3000<len(hub1)<11000, 'Lesson 1 dashboard should be short'
+assert 'academy-polish.css' in hub1 and 'data-l1-teach-progress' in hub1
 assert 'data-l1-progress' in hub1 and 'id="l1-continue"' in hub1
 original1=(root/'lessons/01/foundation-reference.html').read_text(encoding='utf-8')
 assert len(original1)>90000, 'Original lesson and worked reviews not preserved'
@@ -41,9 +42,19 @@ lesson1chapters=(
 )
 for c in lesson1chapters:
     body=(root/'lessons/01'/c).read_text(encoding='utf-8')
-    assert 4000<len(body)<17000, f'Chapter too large or incomplete: {c}'
+    assert 4000<len(body)<23500, f'Chapter too large or incomplete: {c}'
     assert 'data-l1-chapter=' in body and 'id="l1-mark"' in body
     assert 'data-l1-progress' in body and 'data-l1-bar' in body
+    assert 'data-l1-teach-progress' in body, f'Missing explain-back progress in {c}'
+    assert 'id="l1-guided"' in body and 'id="l1-teach-back"' in body
+    assert body.count('data-teach-step=')==4, f'Missing staged visual explanation in {c}'
+    assert 'data-teach-narration' in body and 'data-teach-listen' in body
+    assert 'data-teach-answer' in body and 'data-teach-cues' in body
+    assert '../../assets/lesson1-teach-content.js' in body
+    assert '../../assets/lesson1-teacher.js' in body
+    assert '../../assets/academy-polish.css' in body
+    assert '../../assets/lesson1-teacher.css' in body
+
     assert '../../assets/lesson1-course.js' in body
     assert '../../assets/lesson2-course.css' in body
     assert '../../assets/lesson1-mastery.js' in body
@@ -60,9 +71,21 @@ assert (root/'lessons/01/07-foundation-quiz.html').read_text().count('class="que
 assert (root/'lessons/01/08-advanced-quiz.html').read_text().count('class="m1-q"')==8
 memo=(root/'lessons/01/09-architecture-review.html').read_text()
 assert memo.count('data-m1-field=')==6 and 'id="m1-export"' in memo and 'id="m1-memo"' in memo
-for asset in ('lesson1-mastery.js','lesson1-mastery.css','lesson1-course.js','lesson1-course.css'):
+for asset in ('lesson1-mastery.js','lesson1-mastery.css','lesson1-course.js','lesson1-course.css',
+              'lesson1-teacher.js','lesson1-teacher.css','lesson1-teach-content.js','academy-polish.css'):
     assert (root/'assets'/asset).is_file(), f'Missing Lesson 1 asset {asset}'
 
+# Guided teaching materials contain nine independent content scripts and an explicit
+# self-assessment mechanism (not automated AI grading).
+teacher=(root/'assets/lesson1-teach-content.js').read_text(encoding='utf-8')
+assert teacher.count('headline:')==9 and teacher.count('teach:')==9
+assert teacher.count('exampleSimple:')==9 and teacher.count('exampleArchitect:')==9
+controller=(root/'assets/lesson1-teacher.js').read_text(encoding='utf-8')
+assert 'SpeechSynthesisUtterance' in controller and 'data-teach-cues' in controller
+assert 'ccarp-lesson1-teach-v1:' in controller
+tracker=(root/'assets/lesson1-course.js').read_text(encoding='utf-8')
+assert 'explainedCount' in tracker and 'l1-teach-updated' in tracker
+assert 'academy-polish.css' in index
 # Lesson 2: concise eight-chapter guided learning path, instead of one long page.
 hub=(root/'lessons/01-02.html').read_text(encoding='utf-8')
 assert 3000<len(hub)<10000, 'Lesson 2 dashboard should be concise'
@@ -83,7 +106,7 @@ for path in chapter_files:
     assert '../../assets/lesson2-course.js' in body
     assert '../../assets/lesson2-mastery.js' in body
     assert '../../assets/lesson2-course.css' in body
-    assert '../../assets/lesson2-mastery.css' in body
+    assert '../../assets/lesson2-mastery.css' in body\n    assert '../../assets/academy-polish.css' in body
     assert f'02/{path}' in hub, f'Dashboard missing {path}'
     ids=re.findall(' id="([^"]+)"',body)
     assert len(ids)==len(set(ids)), f'Duplicate IDs in {path}'
